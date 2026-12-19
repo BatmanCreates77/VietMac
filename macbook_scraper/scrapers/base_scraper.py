@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 # Product lines the site tracks. Shops' Mac pages also list Studio Display
 # and accessories; those don't match and are skipped.
-MAC_NAME_PATTERN = re.compile(r'\b(?:MacBook|Mac\s*mini|iMac|Mac\s*Studio)\b', re.IGNORECASE)
+MAC_NAME_PATTERN = re.compile(r'\b(?:MacBook|Mac\s*mini|iMac|Mac\s*Studio|Mac\s*Pro)\b', re.IGNORECASE)
 IPHONE_NAME_PATTERN = re.compile(r'\biPhone\b', re.IGNORECASE)
 # On the shops' iPhone pages, but not a new phone at a comparable price:
 # accessories, used stock, and carrier bundles ("iPhone 16e 128GB SIM
@@ -64,7 +64,7 @@ class BaseScraper(ABC):
 
     @staticmethod
     def _is_mac(raw_name):
-        """True for a MacBook, Mac mini, iMac or Mac Studio listing."""
+        """True for a MacBook, Mac mini, iMac, Mac Studio or Mac Pro listing."""
         return bool(raw_name and MAC_NAME_PATTERN.search(raw_name))
 
     @staticmethod

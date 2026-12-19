@@ -1,0 +1,434 @@
+[
+ {
+  "general": {
+   "product_id": 141651,
+   "name": "iPhone 18 Pro 256GB",
+   "url_path": "iphone-18-pro.html"
+  },
+  "filterable": {
+   "price": 38990000.0,
+   "special_price": 38690000.0,
+   "thumbnail": "/i/p/iphone-18-pro-01.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 141654,
+   "name": "iPhone 18 Pro Max 256GB",
+   "url_path": "iphone-18-pro-max.html"
+  },
+  "filterable": {
+   "price": 41990000.0,
+   "special_price": 41290000.0,
+   "thumbnail": "/i/p/iphone-18-pro-max-01.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 112586,
+   "name": "iPhone 17 Pro 256GB | Chính hãng",
+   "url_path": "iphone-17-pro.html"
+  },
+  "filterable": {
+   "price": 34990000.0,
+   "special_price": 31990000.0,
+   "thumbnail": "/i/p/iphone-17-pro-256-gb.png"
+  }
+ },
+ {
+  "general": {
+   "product_id": 112588,
+   "name": "iPhone 17 Pro Max 256GB | Chính hãng",
+   "url_path": "iphone-17-pro-max.html"
+  },
+  "filterable": {
+   "price": 39990000.0,
+   "special_price": 33990000.0,
+   "thumbnail": "/i/p/iphone-17-pro-max_3.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 141669,
+   "name": "iPhone 18 Pro Max 512GB",
+   "url_path": "iphone-18-pro-max-512gb.html"
+  },
+  "filterable": {
+   "price": 48490000.0,
+   "special_price": 47990000.0,
+   "thumbnail": "/i/p/iphone-18-pro-max-01_1.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 112580,
+   "name": "iPhone 17 256GB | Chính hãng",
+   "url_path": "iphone-17-256gb.html"
+  },
+  "filterable": {
+   "price": 28990000.0,
+   "special_price": 0,
+   "thumbnail": "/i/p/iphone_17_256gb-3_2.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 141655,
+   "name": "iPhone Duo 256GB",
+   "url_path": "iphone-duo-256gb.html"
+  },
+  "filterable": {
+   "price": 64990000.0,
+   "special_price": 0,
+   "thumbnail": "/i/p/iphone-duo-01.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 59258,
+   "name": "Điện thoại iPhone 16 Pro Max 256GB",
+   "url_path": "iphone-16-pro-max.html"
+  },
+  "filterable": {
+   "price": 34990000.0,
+   "special_price": 30990000.0,
+   "thumbnail": "/i/p/iphone-16-pro-max.png"
+  }
+ },
+ {
+  "general": {
+   "product_id": 112592,
+   "name": "iPhone 17 Pro Max 512GB | Chính hãng",
+   "url_path": "iphone-17-pro-max-512gb.html"
+  },
+  "filterable": {
+   "price": 46490000.0,
+   "special_price": 40990000.0,
+   "thumbnail": "/i/p/iphone-17-pro-cam_3.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 141664,
+   "name": "iPhone 18 Pro 512GB",
+   "url_path": "iphone-18-pro-512gb.html"
+  },
+  "filterable": {
+   "price": 45490000.0,
+   "special_price": 44990000.0,
+   "thumbnail": "/i/p/iphone-18-pro-01_1.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 141684,
+   "name": "iPhone 18 Pro 2TB",
+   "url_path": "iphone-18-pro-2tb.html"
+  },
+  "filterable": {
+   "price": 77990000.0,
+   "special_price": 74590000.0,
+   "thumbnail": "/i/p/iphone-18-pro-01_1_1_1.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 112584,
+   "name": "iPhone Air 256GB | Chính hãng",
+   "url_path": "iphone-air-256gb.html"
+  },
+  "filterable": {
+   "price": 31990000.0,
+   "special_price": 23990000.0,
+   "thumbnail": "/i/p/iphone_air-3_2.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 141699,
+   "name": "iPhone 18 Pro Max 1TB",
+   "url_path": "iphone-18-pro-max-1tb.html"
+  },
+  "filterable": {
+   "price": 61490000.0,
+   "special_price": 58190000.0,
+   "thumbnail": "/i/p/iphone-18-pro-max-01_2.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 100812,
+   "name": "iPhone 16e 128GB | Chính hãng VN/A",
+   "url_path": "iphone-16e.html"
+  },
+  "filterable": {
+   "price": 14690000.0,
+   "special_price": 14290000.0,
+   "thumbnail": "/i/p/iphone-16e-128gb.png"
+  }
+ },
+ {
+  "general": {
+   "product_id": 112589,
+   "name": "iPhone 17 Pro 512GB | Chính hãng",
+   "url_path": "iphone-17-pro-512gb.html"
+  },
+  "filterable": {
+   "price": 41490000.0,
+   "special_price": 38490000.0,
+   "thumbnail": "/i/p/iphone_17_pro_512gb.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 36242,
+   "name": "iPhone 13 128GB | Chính hãng VN/A",
+   "url_path": "iphone-13.html"
+  },
+  "filterable": {
+   "price": 15990000.0,
+   "special_price": 14990000.0,
+   "thumbnail": "/i/p/iphone-13_2_2.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 43152,
+   "name": "iPhone 15 128GB | Chính hãng VN/A",
+   "url_path": "iphone-15.html"
+  },
+  "filterable": {
+   "price": 22990000.0,
+   "special_price": 21990000.0,
+   "thumbnail": "/i/p/iphone-15-plus_1__1.png"
+  }
+ },
+ {
+  "general": {
+   "product_id": 141708,
+   "name": "iPhone 18 Pro Max 2TB",
+   "url_path": "iphone-18-pro-max-2tb.html"
+  },
+  "filterable": {
+   "price": 80990000.0,
+   "special_price": 77690000.0,
+   "thumbnail": "/i/p/iphone-18-pro-max-01_3.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 112593,
+   "name": "iPhone 17 Pro Max 1TB | Chính hãng",
+   "url_path": "iphone-17-pro-max-1tb.html"
+  },
+  "filterable": {
+   "price": 50990000.0,
+   "special_price": 47490000.0,
+   "thumbnail": "/i/p/iphone-17-pro-cam_4.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 112583,
+   "name": "iPhone 17 512GB | Chính hãng",
+   "url_path": "iphone-17-512gb.html"
+  },
+  "filterable": {
+   "price": 35490000.0,
+   "special_price": 33690000.0,
+   "thumbnail": "/i/p/iphone_17_256gb-3_3.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 125579,
+   "name": "iPhone 17e 256GB | Chính hãng",
+   "url_path": "iphone-17e.html"
+  },
+  "filterable": {
+   "price": 21990000.0,
+   "special_price": 0,
+   "thumbnail": "/i/p/iphone_17e_pink_1.png"
+  }
+ },
+ {
+  "general": {
+   "product_id": 141670,
+   "name": "iPhone 18 Pro 1TB",
+   "url_path": "iphone-18-pro-1tb.html"
+  },
+  "filterable": {
+   "price": 58490000.0,
+   "special_price": 55490000.0,
+   "thumbnail": "/i/p/iphone-18-pro-01_1_1.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 112594,
+   "name": "iPhone 17 Pro Max 2TB | Chính hãng",
+   "url_path": "iphone-17-pro-max-2tb.html"
+  },
+  "filterable": {
+   "price": 63990000.0,
+   "special_price": 60990000.0,
+   "thumbnail": "/i/p/iphone-17-pro-max_1_1.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 125580,
+   "name": "iPhone 17e 512GB | Chính hãng",
+   "url_path": "iphone-17e-512gb.html"
+  },
+  "filterable": {
+   "price": 28490000.0,
+   "special_price": 25990000.0,
+   "thumbnail": "/i/p/iphone_17e-2-1_1.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 59254,
+   "name": "iPhone 16 128GB | Chính hãng VN/A",
+   "url_path": "iphone-16.html"
+  },
+  "filterable": {
+   "price": 24990000.0,
+   "special_price": 0,
+   "thumbnail": "/i/p/iphone-16-1.png"
+  }
+ },
+ {
+  "general": {
+   "product_id": 68866,
+   "name": "iPhone 15 256GB | Chính hãng VN/A",
+   "url_path": "iphone-15-256gb.html"
+  },
+  "filterable": {
+   "price": 25990000.0,
+   "special_price": 24990000.0,
+   "thumbnail": "/i/p/iphone-15-plus-256gb_3.png"
+  }
+ },
+ {
+  "general": {
+   "product_id": 112590,
+   "name": "iPhone 17 Pro 1TB | Chính hãng",
+   "url_path": "iphone-17-pro-1tb.html"
+  },
+  "filterable": {
+   "price": 47990000.0,
+   "special_price": 43490000.0,
+   "thumbnail": "/i/p/iphone_17_pro_512gb_1.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 141662,
+   "name": "iPhone Duo 512GB",
+   "url_path": "iphone-duo-512gb.html"
+  },
+  "filterable": {
+   "price": 71490000.0,
+   "special_price": 0,
+   "thumbnail": "/i/p/iphone-duo-01_1.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 59255,
+   "name": "iPhone 16 Plus 128GB | Chính hãng VN/A",
+   "url_path": "iphone-16-plus.html"
+  },
+  "filterable": {
+   "price": 27990000.0,
+   "special_price": 25990000.0,
+   "thumbnail": "/i/p/iphone-16-plus-1.png"
+  }
+ },
+ {
+  "general": {
+   "product_id": 31495,
+   "name": "iPhone 14 128GB  | Chính hãng VN/A",
+   "url_path": "iphone-14.html"
+  },
+  "filterable": {
+   "price": 17990000.0,
+   "special_price": 16990000.0,
+   "thumbnail": "/i/p/iphone-14_2_1.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 90114,
+   "name": "iPhone 16 Plus 256GB | Chính hãng VN/A",
+   "url_path": "iphone-16-plus-256gb.html"
+  },
+  "filterable": {
+   "price": 30990000.0,
+   "special_price": 27890000.0,
+   "thumbnail": "/i/p/iphone-16-plus-1_1.png"
+  }
+ },
+ {
+  "general": {
+   "product_id": 90120,
+   "name": "iPhone 16 Pro 1TB | Chính hãng VN/A",
+   "url_path": "iphone-16-pro-1tb.html"
+  },
+  "filterable": {
+   "price": 43990000.0,
+   "special_price": 35990000.0,
+   "thumbnail": "/i/p/iphone-16-pro_3.png"
+  }
+ },
+ {
+  "general": {
+   "product_id": 141683,
+   "name": "iPhone Duo 2TB",
+   "url_path": "iphone-duo-2tb.html"
+  },
+  "filterable": {
+   "price": 103990000.0,
+   "special_price": 0,
+   "thumbnail": "/i/p/iphone-duo-01_1_2.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 141663,
+   "name": "iPhone Duo 1TB",
+   "url_path": "iphone-duo-1tb.html"
+  },
+  "filterable": {
+   "price": 84490000.0,
+   "special_price": 0,
+   "thumbnail": "/i/p/iphone-duo-01_1_1.jpg"
+  }
+ },
+ {
+  "general": {
+   "product_id": 45403,
+   "name": "Apple iPhone 5S 16GB ",
+   "url_path": "iphone-5s-16-gb.html"
+  },
+  "filterable": {
+   "price": 0,
+   "special_price": 0,
+   "thumbnail": "/b/a/bacjc_2.png"
+  }
+ },
+ {
+  "general": {
+   "product_id": 68865,
+   "name": "iPhone 15 Pro Max 2TB | Chính hãng VN/A",
+   "url_path": "iphone-15-pro-max-2tb-68865.html"
+  },
+  "filterable": {
+   "price": 0,
+   "special_price": 0,
+   "thumbnail": "/i/p/iphone-15-pro-max_2__4_1.jpg"
+  }
+ }
+]

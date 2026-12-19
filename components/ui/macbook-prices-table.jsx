@@ -50,6 +50,7 @@ const MAC_MODEL_ORDER = [
   "Mac mini",
   "iMac",
   "Mac Studio",
+  "Mac Pro",
 ];
 const rankIn = (order, value) =>
   order.includes(value) ? order.indexOf(value) : order.length;

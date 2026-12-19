@@ -1,0 +1,116 @@
+# Updates CellphoneS prices without the Mac, then checks every shop's prices
+# are recent. ShopDunk and FPT Shop need a real browser and stay on the Mac
+# (macbook_scraper/auto-update-prices.sh).
+name: Price update
+
+on:
+  schedule:
+    # Daily at 06:47 India time, clear of the Mac's 00:00 and 12:00 runs. The
+    # 44h check below makes it scrape only every other day.
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+  pull_request:
+    # Dry run: scrapes from GitHub's network but publishes nothing.
+    paths:
+      - ".github/workflows/price-update.yml"
+      - "macbook_scraper/scrapers/base_scraper.py"
+      - "macbook_scraper/scrapers/cellphones_scraper.py"
+      - "macbook_scraper/update_prices.py"
+      - "macbook_scraper/utils/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: price-update-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+
+env:
+  # The data files hold the Mac's local time without a zone.
+  TZ: Asia/Kolkata
+  SOURCES: cellphones,cellphones-iphone
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r macbook_scraper/requirements-cloud.txt
+
+      - name: Dry run
+        if: github.event_name == 'pull_request'
+        run: |
+          python macbook_scraper/update_prices.py --sources "$SOURCES"
+          python macbook_scraper/update_prices.py --list-due 1 | tee due.txt
+          # Both sources must have produced fresh, accepted data.
+          ! grep -q cellphones due.txt
+          python - <<'PY'
+          import json
+          shops = json.load(open("macbook_scraper/output/latest_products.json"))["summary"]["by_shop"]
+          for source in ("cellphones", "cellphones-iphone"):
+              assert shops[source]["status"] == "fresh", shops[source]
+          PY
+
+      - name: Scrape and publish
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2; do
+            due="$SOURCES"
+            if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+              due=$(python macbook_scraper/update_prices.py --list-due 44 --sources "$SOURCES")
+            fi
+            if [ "$due" = "none" ]; then
+              echo "CellphoneS was tried less than 44h ago, nothing to do"
+              exit 0
+            fi
+            python macbook_scraper/update_prices.py --sources "$due"
+            git add macbook_scraper/output/latest_products.json
+            git commit -q -m "chore: automated price update $(date '+%Y-%m-%d %H:%M') (cloud)"
+            git push -q origin HEAD:main && exit 0
+            # Main moved meanwhile. Redo it on top, so nothing is overwritten.
+            git fetch -q origin main
+            git reset -q --hard origin/main
+          done
+          echo "Could not publish: main kept moving" >&2
+          exit 1
+
+  alert:
+    # Also when the scrape failed: that is when this matters.
+    if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+    needs: scrape
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: "Price alert: some shop prices are out of date"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Open, update or close the price alert
+        run: |
+          python3 macbook_scraper/price_health.py > report.md
+          issue=$(gh issue list --state open --limit 100 --json number,title \
+            --jq "[.[] | select(.title == env.TITLE)][0].number // empty")
+          if [ ! -s report.md ]; then
+            echo "All shops have recent prices"
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" --comment "All shops have recent prices again."
+            fi
+          elif [ -z "$issue" ]; then
+            gh issue create --title "$TITLE" --body-file report.md --assignee "$GITHUB_REPOSITORY_OWNER"
+          elif [ "$(gh issue view "$issue" --json body --jq .body | tr -d '\r')" != "$(cat report.md)" ]; then
+            gh issue edit "$issue" --body-file report.md
+            gh issue comment "$issue" --body-file report.md
+          fi

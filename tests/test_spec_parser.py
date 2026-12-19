@@ -89,3 +89,56 @@ def test_iphone_model_and_storage(name, model_type, storage):
 def test_iphone_id_and_storage_gb():
     specs = SpecParser().parse_iphone("iPhone 17 Pro Max 2TB")
     assert (specs['id'], specs['storage_gb'], specs['generation']) == ('iphone-17-pro-max-2tb', 2048, 17)
+
+
+@pytest.mark.parametrize("name, expected", [
+    # CellphoneS' 2026 listings put the size after a marketing name, or
+    # directly after iMac, with no "inch".
+    ("Apple MacBook Pro PROLED XDR 14 M5 PRO 15CPU 16GPU 24GB 1TB 2026", '14"'),
+    ("Apple MacBook Pro PROLED XDR 16 M5 MAX 18CPU 32GPU 36GB 2TB 2026", '16"'),
+    ("Apple iMac 24 2026 M6 12CPU 12GPU 16GB 256GB", '24"'),
+    # The year or RAM after "iMac" is not a screen size.
+    ("iMac 2026 M6 16GB 256GB", None),
+    ("iMac 24GB 512GB", None),
+])
+def test_bare_size_after_marketing_name_or_imac(name, expected):
+    assert SpecParser().parse(name)['screen_size'] == expected
+
+
+@pytest.mark.parametrize("name, expected", [
+    ("Mac Pro M2 Ultra", 'Mac Pro'),
+    ("Mac Pro M2 Ultra 2023 | Chính hãng Apple Việt Nam", 'Mac Pro'),
+    # Neither of these is a Mac Pro.
+    ("MacBook Pro 14 M5 10CPU 10GPU 24GB 1TB", 'MacBook Pro'),
+    ("iMac Pro 2022", 'iMac'),
+])
+def test_mac_pro_model_type(name, expected):
+    assert SpecParser().parse(name)['model_type'] == expected
+
+
+def test_mac_pro_id_differs_from_macbook_pro():
+    parser = SpecParser()
+    mac_pro = parser.parse("Mac Pro M2 Ultra")
+    assert mac_pro['chip'] == 'M2'
+    assert mac_pro['chip_variant'] == 'Ultra'
+    assert mac_pro['id'] != parser.parse("MacBook Pro M2 Ultra")['id']
+
+
+def test_storage_after_labeled_ram():
+    specs = SpecParser().parse(
+        "Macbook Neo 13-inch chip A18 Pro with 6‑core CPU and 5‑core GPU 8GB RAM 512GB"
+    )
+    assert specs['ram_gb'] == 8
+    assert specs['storage_display'] == '512GB'
+
+
+@pytest.mark.parametrize("name, ram", [
+    # ShopDunk lists these with the RAM only: no storage to read, and the
+    # RAM must not be taken for it.
+    ("MacBook Pro (M5 Pro) 14 inch chip with 15‑core CPU and 16‑core GPU, 24GB", 24),
+    ("Mac mini M4 (16GB RAM)", 16),
+])
+def test_lone_ram_is_not_storage(name, ram):
+    specs = SpecParser().parse(name)
+    assert specs['ram_gb'] == ram
+    assert specs['storage_display'] is None

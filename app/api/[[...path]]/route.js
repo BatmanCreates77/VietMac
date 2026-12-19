@@ -106,19 +106,14 @@ function transformScrapedProduct(product) {
   if (specs.chip) {
     category = specs.chip_variant ? `${specs.chip} ${specs.chip_variant}` : specs.chip;
   } else {
-    if (modelLower.includes("m5 max")) category = "M5 Max";
-    else if (modelLower.includes("m5 pro")) category = "M5 Pro";
-    else if (modelLower.includes("m5")) category = "M5";
-    else if (modelLower.includes("m4 max")) category = "M4 Max";
-    else if (modelLower.includes("m4 pro")) category = "M4 Pro";
-    else if (modelLower.includes("m4")) category = "M4";
-    else if (modelLower.includes("m3 max")) category = "M3 Max";
-    else if (modelLower.includes("m3 pro")) category = "M3 Pro";
-    else if (modelLower.includes("m3")) category = "M3";
-    else if (modelLower.includes("m2")) category = "M2";
-    else if (modelLower.includes("m1")) category = "M1";
-    else if (modelLower.includes("a18 pro")) category = "A18 Pro"; // MacBook Neo
-    else if (modelType === "MacBook Neo") category = "A18 Pro";
+    const chip = modelName.match(/\b(M[1-9]|A1[89])(?:\s*(Pro|Max|Ultra)\b)?/i);
+    if (chip) {
+      category = chip[2]
+        ? `${chip[1].toUpperCase()} ${chip[2][0].toUpperCase()}${chip[2].slice(1).toLowerCase()}`
+        : chip[1].toUpperCase();
+    } else if (modelType === "MacBook Neo") {
+      category = "A18 Pro";
+    }
   }
 
   return {
@@ -149,6 +144,38 @@ function filterValidProducts(products) {
 
     return !isUsed && hasValidPrice;
   });
+}
+
+// A price this old may no longer be what the shop charges, so it isn't shown.
+const MAX_PRICE_AGE_DAYS = 7;
+
+// scraped_at is the scraper's local (Indian) time, written without a zone.
+function scrapedTime(product) {
+  const time = Date.parse(`${product.scraped_at}+05:30`);
+  return Number.isNaN(time) ? null : time;
+}
+
+// Splits off outdated prices. `outdated` has one entry per shop and product
+// line; lastChecked (ms) is when its newest hidden price was read.
+function splitByAge(products, now = Date.now()) {
+  const cutoff = now - MAX_PRICE_AGE_DAYS * 24 * 60 * 60 * 1000;
+  const recent = [];
+  const outdated = {};
+  for (const product of products) {
+    const time = scrapedTime(product);
+    if (time !== null && time >= cutoff) {
+      recent.push(product);
+      continue;
+    }
+    const productLine = product.product_line || "mac";
+    const entry = (outdated[`${product.shop}/${productLine}`] ||= {
+      shop: product.shop,
+      productLine,
+      lastChecked: null,
+    });
+    entry.lastChecked = Math.max(entry.lastChecked ?? 0, time ?? 0) || null;
+  }
+  return { recent, outdated: Object.values(outdated) };
 }
 
 // Marketplace prices, from scraped data only. A shop with no scraped data
@@ -254,7 +281,8 @@ export async function GET(request) {
         await getExchangeRate(currency);
 
       const scraped = loadScrapedData();
-      const marketplacePrices = getMarketplacePrices(scraped.products);
+      const { recent, outdated } = splitByAge(scraped.products);
+      const marketplacePrices = getMarketplacePrices(recent);
       const india = loadIndiaPrices();
       for (const products of Object.values(marketplacePrices)) {
         for (const item of products) {
@@ -300,6 +328,8 @@ export async function GET(request) {
         timestamp: new Date().toISOString(),
         source: "Scraped from retailer websites",
         scrapedProductsCount: scrapedCount,
+        // Shops whose prices are hidden for being too old.
+        outdatedShops: outdated,
         // When the scraper last ran (its local time, as the scraper wrote
         // it) — not the time of this request.
         lastScraped: scraped.timestamp,
