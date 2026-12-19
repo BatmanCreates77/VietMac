@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T00:00:07.405798",
+  "timestamp": "2026-12-19T00:00:07.361580",
   "products": [
     {
       "model": "MacBook Neo 13 inch A18 Pro 2026 6CPU 5GPU 8GB 256GB",
@@ -6046,7 +6046,7 @@
       },
       "product_id": "neo-13-8-256gb",
       "clean_name": "MacBook Neo 13\" 8GB 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6073,7 +6073,7 @@
       },
       "product_id": "neo-13-8-512gb",
       "clean_name": "MacBook Neo 13\" 8GB 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6100,7 +6100,7 @@
       },
       "product_id": "m5-air-13-16-512gb",
       "clean_name": "MacBook Air 13\" M5 10C 8G 16GB 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6127,7 +6127,7 @@
       },
       "product_id": "m5-air-13-16-512gb",
       "clean_name": "MacBook Air 13\" M5 10C 8G 16GB 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6154,7 +6154,7 @@
       },
       "product_id": "m5-air-15-16-512gb",
       "clean_name": "MacBook Air 15\" M5 10C 10G 16GB 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6181,7 +6181,7 @@
       },
       "product_id": "m5-pro-14-16-1tb",
       "clean_name": "MacBook Pro 14\" M5 10C 10G 16GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6208,7 +6208,7 @@
       },
       "product_id": "m5-pro-pro-14-24-1tb",
       "clean_name": "MacBook Pro 14\" M5 Pro 15C 16G 24GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6235,7 +6235,7 @@
       },
       "product_id": "m5-pro-pro-16-24-1tb",
       "clean_name": "MacBook Pro 16\" M5 Pro 18C 20G 24GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6262,7 +6262,7 @@
       },
       "product_id": "m5-pro-pro-14-24-2tb",
       "clean_name": "MacBook Pro 14\" M5 Pro 15C 16G 24GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6289,7 +6289,7 @@
       },
       "product_id": "m5-pro-pro-16-24-1tb",
       "clean_name": "MacBook Pro 16\" M5 Pro 18C 20G 24GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6316,7 +6316,7 @@
       },
       "product_id": "m5-pro-pro-16-48-1tb",
       "clean_name": "MacBook Pro 16\" M5 Pro 18C 20G 48GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6343,7 +6343,7 @@
       },
       "product_id": "m5-pro-pro-16-24-2tb",
       "clean_name": "MacBook Pro 16\" M5 Pro 18C 20G 24GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6370,7 +6370,7 @@
       },
       "product_id": "m5-pro-pro-16-48-2tb",
       "clean_name": "MacBook Pro 16\" M5 Pro 18C 20G 48GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6397,7 +6397,7 @@
       },
       "product_id": "m5-max-pro-16-48-2tb",
       "clean_name": "MacBook Pro 16\" M5 Max 18C 40G 48GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6424,7 +6424,7 @@
       },
       "product_id": "m5-max-pro-16-48-2tb",
       "clean_name": "MacBook Pro 16\" M5 Max 18C 40G 48GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6451,7 +6451,7 @@
       },
       "product_id": "m5-max-pro-16-64-4tb",
       "clean_name": "MacBook Pro 16\" M5 Max 18C 40G 64GB 4TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6478,7 +6478,7 @@
       },
       "product_id": "m5-max-pro-16-128-8tb",
       "clean_name": "MacBook Pro 16\" M5 Max 18C 40G 128GB 8TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6505,7 +6505,7 @@
       },
       "product_id": "m6-pro-14-16-1tb",
       "clean_name": "MacBook Pro 14\" M6 12C 12G 16GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6532,7 +6532,7 @@
       },
       "product_id": "m5-air-13-24-512gb",
       "clean_name": "MacBook Air 13\" M5 10C 10G 24GB 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6559,7 +6559,7 @@
       },
       "product_id": "m6-pro-14-16-1tb",
       "clean_name": "MacBook Pro 14\" M6 12C 12G 16GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6586,34 +6586,7 @@
       },
       "product_id": "m6-pro-14-24-1tb",
       "clean_name": "MacBook Pro 14\" M6 12C 12G 24GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
-      "stale": false
-    },
-    {
-      "model": "MacBook Pro 14 M6 12CPU/12GPU/24GB/1TB/96W",
-      "raw_name": "MacBook Pro 14 M6 12CPU/12GPU/24GB/1TB/96W",
-      "price_vnd": 60490000,
-      "price_text": "60.490.000đ",
-      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-14-m6-12cpu-12gpu-24gb-1tb-96w",
-      "image_url": null,
-      "shop": "fptshop",
-      "product_line": "mac",
-      "source": "fptshop",
-      "specs": {
-        "model_type": "MacBook Pro",
-        "chip": "M6",
-        "chip_variant": null,
-        "screen_size": "14\"",
-        "cpu_cores": 12,
-        "gpu_cores": 12,
-        "ram_gb": 24,
-        "storage_gb": 1024,
-        "storage_display": "1TB",
-        "year": null
-      },
-      "product_id": "m6-pro-14-24-1tb",
-      "clean_name": "MacBook Pro 14\" M6 12C 12G 24GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6640,7 +6613,34 @@
       },
       "product_id": "m5-air-13-16-1tb",
       "clean_name": "MacBook Air 13\" M5 10C 10G 16GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
+      "stale": false
+    },
+    {
+      "model": "MacBook Pro 14 M6 12CPU/12GPU/24GB/1TB/96W",
+      "raw_name": "MacBook Pro 14 M6 12CPU/12GPU/24GB/1TB/96W",
+      "price_vnd": 60490000,
+      "price_text": "60.490.000đ",
+      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-14-m6-12cpu-12gpu-24gb-1tb-96w",
+      "image_url": null,
+      "shop": "fptshop",
+      "product_line": "mac",
+      "source": "fptshop",
+      "specs": {
+        "model_type": "MacBook Pro",
+        "chip": "M6",
+        "chip_variant": null,
+        "screen_size": "14\"",
+        "cpu_cores": 12,
+        "gpu_cores": 12,
+        "ram_gb": 24,
+        "storage_gb": 1024,
+        "storage_display": "1TB",
+        "year": null
+      },
+      "product_id": "m6-pro-14-24-1tb",
+      "clean_name": "MacBook Pro 14\" M6 12C 12G 24GB 1TB",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6667,7 +6667,7 @@
       },
       "product_id": "m5-air-13-24-1tb",
       "clean_name": "MacBook Air 13\" M5 10C 10G 24GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6694,34 +6694,7 @@
       },
       "product_id": "m5-air-13-32-1tb",
       "clean_name": "MacBook Air 13\" M5 10C 10G 32GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
-      "stale": false
-    },
-    {
-      "model": "MacBook Air 13 M5 10CPU/10GPU/32GB/4TB/70W",
-      "raw_name": "MacBook Air 13 M5 10CPU/10GPU/32GB/4TB/70W",
-      "price_vnd": 74990000,
-      "price_text": "74.990.000đ",
-      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-air-13-m5-2026-10cpu-10gpu-32gb-4tb-70w",
-      "image_url": null,
-      "shop": "fptshop",
-      "product_line": "mac",
-      "source": "fptshop",
-      "specs": {
-        "model_type": "MacBook Air",
-        "chip": "M5",
-        "chip_variant": null,
-        "screen_size": "13\"",
-        "cpu_cores": 10,
-        "gpu_cores": 10,
-        "ram_gb": 32,
-        "storage_gb": 4096,
-        "storage_display": "4TB",
-        "year": null
-      },
-      "product_id": "m5-air-13-32-4tb",
-      "clean_name": "MacBook Air 13\" M5 10C 10G 32GB 4TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6748,7 +6721,34 @@
       },
       "product_id": "m5-air-13-32-2tb",
       "clean_name": "MacBook Air 13\" M5 10C 10G 32GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
+      "stale": false
+    },
+    {
+      "model": "MacBook Air 13 M5 10CPU/10GPU/32GB/4TB/70W",
+      "raw_name": "MacBook Air 13 M5 10CPU/10GPU/32GB/4TB/70W",
+      "price_vnd": 74990000,
+      "price_text": "74.990.000đ",
+      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-air-13-m5-2026-10cpu-10gpu-32gb-4tb-70w",
+      "image_url": null,
+      "shop": "fptshop",
+      "product_line": "mac",
+      "source": "fptshop",
+      "specs": {
+        "model_type": "MacBook Air",
+        "chip": "M5",
+        "chip_variant": null,
+        "screen_size": "13\"",
+        "cpu_cores": 10,
+        "gpu_cores": 10,
+        "ram_gb": 32,
+        "storage_gb": 4096,
+        "storage_display": "4TB",
+        "year": null
+      },
+      "product_id": "m5-air-13-32-4tb",
+      "clean_name": "MacBook Air 13\" M5 10C 10G 32GB 4TB",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6775,14 +6775,14 @@
       },
       "product_id": "m5-air-15-24-512gb",
       "clean_name": "MacBook Air 15\" M5 10C 10G 24GB 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
       "model": "MacBook Air 15 M5 10CPU/10GPU/16GB/1TB",
       "raw_name": "MacBook Air 15 M5 10CPU/10GPU/16GB/1TB",
-      "price_vnd": 48190000,
-      "price_text": "48.190.000đ",
+      "price_vnd": 47190000,
+      "price_text": "47.190.000đ",
       "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-air-15-m5-2026-10cpu-10gpu-16gb-1tb",
       "image_url": null,
       "shop": "fptshop",
@@ -6802,7 +6802,7 @@
       },
       "product_id": "m5-air-15-16-1tb",
       "clean_name": "MacBook Air 15\" M5 10C 10G 16GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6829,7 +6829,7 @@
       },
       "product_id": "m5-air-15-32-1tb",
       "clean_name": "MacBook Air 15\" M5 10C 10G 32GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6856,7 +6856,7 @@
       },
       "product_id": "m5-air-15-24-1tb",
       "clean_name": "MacBook Air 15\" M5 10C 10G 24GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6883,7 +6883,7 @@
       },
       "product_id": "m5-pro-14-32-2tb",
       "clean_name": "MacBook Pro 14\" M5 10C 10G 32GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6910,34 +6910,7 @@
       },
       "product_id": "m5-pro-14-32-2tb",
       "clean_name": "MacBook Pro 14\" M5 10C 10G 32GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
-      "stale": false
-    },
-    {
-      "model": "MacBook Pro 14 M6 12CPU/12GPU/32GB/1TB/96W",
-      "raw_name": "MacBook Pro 14 M6 12CPU/12GPU/32GB/1TB/96W",
-      "price_vnd": 65990000,
-      "price_text": "65.990.000đ",
-      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-14-m6-12cpu-12gpu-32gb-1tb-96w",
-      "image_url": null,
-      "shop": "fptshop",
-      "product_line": "mac",
-      "source": "fptshop",
-      "specs": {
-        "model_type": "MacBook Pro",
-        "chip": "M6",
-        "chip_variant": null,
-        "screen_size": "14\"",
-        "cpu_cores": 12,
-        "gpu_cores": 12,
-        "ram_gb": 32,
-        "storage_gb": 1024,
-        "storage_display": "1TB",
-        "year": null
-      },
-      "product_id": "m6-pro-14-32-1tb",
-      "clean_name": "MacBook Pro 14\" M6 12C 12G 32GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6964,7 +6937,34 @@
       },
       "product_id": "m6-pro-14-32-1tb",
       "clean_name": "MacBook Pro 14\" M6 12C 12G 32GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
+      "stale": false
+    },
+    {
+      "model": "MacBook Pro 14 M6 12CPU/12GPU/32GB/1TB/96W",
+      "raw_name": "MacBook Pro 14 M6 12CPU/12GPU/32GB/1TB/96W",
+      "price_vnd": 65990000,
+      "price_text": "65.990.000đ",
+      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-14-m6-12cpu-12gpu-32gb-1tb-96w",
+      "image_url": null,
+      "shop": "fptshop",
+      "product_line": "mac",
+      "source": "fptshop",
+      "specs": {
+        "model_type": "MacBook Pro",
+        "chip": "M6",
+        "chip_variant": null,
+        "screen_size": "14\"",
+        "cpu_cores": 12,
+        "gpu_cores": 12,
+        "ram_gb": 32,
+        "storage_gb": 1024,
+        "storage_display": "1TB",
+        "year": null
+      },
+      "product_id": "m6-pro-14-32-1tb",
+      "clean_name": "MacBook Pro 14\" M6 12C 12G 32GB 1TB",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -6991,7 +6991,7 @@
       },
       "product_id": "m5-pro-pro-14-24-2tb",
       "clean_name": "MacBook Pro 14\" M5 Pro 18C 20G 24GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7018,7 +7018,7 @@
       },
       "product_id": "m6-pro-14-24-1tb",
       "clean_name": "MacBook Pro 14\" M6 12C 12G 24GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7045,7 +7045,7 @@
       },
       "product_id": "m5-pro-14-16-1tb",
       "clean_name": "MacBook Pro 14\" M5 10C 10G 16GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7072,7 +7072,7 @@
       },
       "product_id": "m5-pro-14-24-1tb",
       "clean_name": "MacBook Pro 14\" M5 10C 10G 24GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7099,7 +7099,7 @@
       },
       "product_id": "m5-pro-pro-14-48-2tb",
       "clean_name": "MacBook Pro 14\" M5 Pro 15C 16G 48GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7126,34 +7126,7 @@
       },
       "product_id": "m5-pro-14-32-4tb",
       "clean_name": "MacBook Pro 14\" M5 10C 10G 32GB 4TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
-      "stale": false
-    },
-    {
-      "model": "MacBook Pro 14 PROLED XDR M5 Pro 18CPU/20GPU/24GB/1TB/96W",
-      "raw_name": "MacBook Pro 14 PROLED XDR M5 Pro 18CPU/20GPU/24GB/1TB/96W",
-      "price_vnd": 85790000,
-      "price_text": "85.790.000đ",
-      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-14-proled-xdr-m5-pro-18cpu-20gpu-24gb-1tb-96w",
-      "image_url": null,
-      "shop": "fptshop",
-      "product_line": "mac",
-      "source": "fptshop",
-      "specs": {
-        "model_type": "MacBook Pro",
-        "chip": "M5",
-        "chip_variant": "Pro",
-        "screen_size": "14\"",
-        "cpu_cores": 18,
-        "gpu_cores": 20,
-        "ram_gb": 24,
-        "storage_gb": 1024,
-        "storage_display": "1TB",
-        "year": null
-      },
-      "product_id": "m5-pro-pro-14-24-1tb",
-      "clean_name": "MacBook Pro 14\" M5 Pro 18C 20G 24GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7180,7 +7153,34 @@
       },
       "product_id": "m5-pro-pro-14-24-2tb",
       "clean_name": "MacBook Pro 14\" M5 Pro 15C 16G 24GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
+      "stale": false
+    },
+    {
+      "model": "MacBook Pro 14 PROLED XDR M5 Pro 18CPU/20GPU/24GB/1TB/96W",
+      "raw_name": "MacBook Pro 14 PROLED XDR M5 Pro 18CPU/20GPU/24GB/1TB/96W",
+      "price_vnd": 85790000,
+      "price_text": "85.790.000đ",
+      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-14-proled-xdr-m5-pro-18cpu-20gpu-24gb-1tb-96w",
+      "image_url": null,
+      "shop": "fptshop",
+      "product_line": "mac",
+      "source": "fptshop",
+      "specs": {
+        "model_type": "MacBook Pro",
+        "chip": "M5",
+        "chip_variant": "Pro",
+        "screen_size": "14\"",
+        "cpu_cores": 18,
+        "gpu_cores": 20,
+        "ram_gb": 24,
+        "storage_gb": 1024,
+        "storage_display": "1TB",
+        "year": null
+      },
+      "product_id": "m5-pro-pro-14-24-1tb",
+      "clean_name": "MacBook Pro 14\" M5 Pro 18C 20G 24GB 1TB",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7207,7 +7207,7 @@
       },
       "product_id": "m6-pro-14-32-2tb",
       "clean_name": "MacBook Pro 14\" M6 12C 12G 32GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7234,42 +7234,15 @@
       },
       "product_id": "m5-max-pro-14-64-4tb",
       "clean_name": "MacBook Pro 14\" M5 Max 18C 40G 64GB 4TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
-      "model": "MacBook Pro 14 M5 Pro 18CPU/20GPU/24GB/1TB",
-      "raw_name": "MacBook Pro 14 M5 Pro 18CPU/20GPU/24GB/1TB",
-      "price_vnd": 73790000,
-      "price_text": "73.790.000đ",
-      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-14-m5-pro-2026-18cpu-20gpu-24gb-1tb",
-      "image_url": null,
-      "shop": "fptshop",
-      "product_line": "mac",
-      "source": "fptshop",
-      "specs": {
-        "model_type": "MacBook Pro",
-        "chip": "M5",
-        "chip_variant": "Pro",
-        "screen_size": "14\"",
-        "cpu_cores": 18,
-        "gpu_cores": 20,
-        "ram_gb": 24,
-        "storage_gb": 1024,
-        "storage_display": "1TB",
-        "year": null
-      },
-      "product_id": "m5-pro-pro-14-24-1tb",
-      "clean_name": "MacBook Pro 14\" M5 Pro 18C 20G 24GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
-      "stale": false
-    },
-    {
-      "model": "MacBook Pro 14 PROLED XDR M5 Max 18CPU/40GPU/48GB/2TB/96W",
-      "raw_name": "MacBook Pro 14 PROLED XDR M5 Max 18CPU/40GPU/48GB/2TB/96W",
-      "price_vnd": 139490000,
-      "price_text": "139.490.000đ",
-      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-14-proled-xdr-m5-max-18cpu-40gpu-48gb-2tb-96w",
+      "model": "MacBook Pro 14 PROLED XDR M5 Max 18CPU/40GPU/128GB/8TB/Nano 96W",
+      "raw_name": "MacBook Pro 14 PROLED XDR M5 Max 18CPU/40GPU/128GB/8TB/Nano 96W",
+      "price_vnd": 279990000,
+      "price_text": "279.990.000đ",
+      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-14-proled-xdr-m5-max-18cpu-40gpu-128gb-8tb-nano-96w",
       "image_url": null,
       "shop": "fptshop",
       "product_line": "mac",
@@ -7281,14 +7254,41 @@
         "screen_size": "14\"",
         "cpu_cores": 18,
         "gpu_cores": 40,
-        "ram_gb": 48,
-        "storage_gb": 2048,
-        "storage_display": "2TB",
+        "ram_gb": 128,
+        "storage_gb": 8192,
+        "storage_display": "8TB",
         "year": null
       },
-      "product_id": "m5-max-pro-14-48-2tb",
-      "clean_name": "MacBook Pro 14\" M5 Max 18C 40G 48GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "product_id": "m5-max-pro-14-128-8tb",
+      "clean_name": "MacBook Pro 14\" M5 Max 18C 40G 128GB 8TB",
+      "scraped_at": "2026-12-19T00:00:07.361580",
+      "stale": false
+    },
+    {
+      "model": "Macbook Pro 14 M5 10CPU/10GPU/24GB/1TB Nano",
+      "raw_name": "Macbook Pro 14 M5 10CPU/10GPU/24GB/1TB Nano",
+      "price_vnd": 63990000,
+      "price_text": "63.990.000đ",
+      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-14-m5-2025-10cpu-10gpu-24gb-1tb-nano",
+      "image_url": null,
+      "shop": "fptshop",
+      "product_line": "mac",
+      "source": "fptshop",
+      "specs": {
+        "model_type": "MacBook Pro",
+        "chip": "M5",
+        "chip_variant": null,
+        "screen_size": "14\"",
+        "cpu_cores": 10,
+        "gpu_cores": 10,
+        "ram_gb": 24,
+        "storage_gb": 1024,
+        "storage_display": "1TB",
+        "year": null
+      },
+      "product_id": "m5-pro-14-24-1tb",
+      "clean_name": "MacBook Pro 14\" M5 10C 10G 24GB 1TB",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7315,34 +7315,7 @@
       },
       "product_id": "m5-max-pro-14-36-2tb",
       "clean_name": "MacBook Pro 14\" M5 Max 18C 32G 36GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
-      "stale": false
-    },
-    {
-      "model": "MacBook Pro 16 M5 Pro 18CPU/20GPU/24GB/2TB",
-      "raw_name": "MacBook Pro 16 M5 Pro 18CPU/20GPU/24GB/2TB",
-      "price_vnd": 92990000,
-      "price_text": "92.990.000đ",
-      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-16-m5-pro-18cpu-20gpu-24gb-2tb",
-      "image_url": null,
-      "shop": "fptshop",
-      "product_line": "mac",
-      "source": "fptshop",
-      "specs": {
-        "model_type": "MacBook Pro",
-        "chip": "M5",
-        "chip_variant": "Pro",
-        "screen_size": "16\"",
-        "cpu_cores": 18,
-        "gpu_cores": 20,
-        "ram_gb": 24,
-        "storage_gb": 2048,
-        "storage_display": "2TB",
-        "year": null
-      },
-      "product_id": "m5-pro-pro-16-24-2tb",
-      "clean_name": "MacBook Pro 16\" M5 Pro 18C 20G 24GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7369,7 +7342,34 @@
       },
       "product_id": "m5-pro-pro-16-48-1tb",
       "clean_name": "MacBook Pro 16\" M5 Pro 18C 20G 48GB 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
+      "stale": false
+    },
+    {
+      "model": "MacBook Pro 16 M5 Pro 18CPU/20GPU/24GB/2TB",
+      "raw_name": "MacBook Pro 16 M5 Pro 18CPU/20GPU/24GB/2TB",
+      "price_vnd": 92990000,
+      "price_text": "92.990.000đ",
+      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-16-m5-pro-18cpu-20gpu-24gb-2tb",
+      "image_url": null,
+      "shop": "fptshop",
+      "product_line": "mac",
+      "source": "fptshop",
+      "specs": {
+        "model_type": "MacBook Pro",
+        "chip": "M5",
+        "chip_variant": "Pro",
+        "screen_size": "16\"",
+        "cpu_cores": 18,
+        "gpu_cores": 20,
+        "ram_gb": 24,
+        "storage_gb": 2048,
+        "storage_display": "2TB",
+        "year": null
+      },
+      "product_id": "m5-pro-pro-16-24-2tb",
+      "clean_name": "MacBook Pro 16\" M5 Pro 18C 20G 24GB 2TB",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7396,7 +7396,7 @@
       },
       "product_id": "m5-max-pro-16-36-2tb",
       "clean_name": "MacBook Pro 16\" M5 Max 18C 32G 36GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7423,7 +7423,7 @@
       },
       "product_id": "m5-pro-pro-16-48-2tb",
       "clean_name": "MacBook Pro 16\" M5 Pro 18C 20G 48GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7450,7 +7450,7 @@
       },
       "product_id": "m5-max-pro-16-64-4tb",
       "clean_name": "MacBook Pro 16\" M5 Max 18C 40G 64GB 4TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7477,34 +7477,7 @@
       },
       "product_id": "m5-max-pro-16-36-2tb",
       "clean_name": "MacBook Pro 16\" M5 Max 18C 32G 36GB 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
-      "stale": false
-    },
-    {
-      "model": "MacBook Pro 16 PROLED XDR M5 Max 18CPU/40GPU/128GB/16TB/Nano 140W",
-      "raw_name": "MacBook Pro 16 PROLED XDR M5 Max 18CPU/40GPU/128GB/16TB/Nano 140W",
-      "price_vnd": 394990000,
-      "price_text": "394.990.000đ",
-      "url": "https://fptshop.com.vn/may-tinh-xach-tay/macbook-pro-16-proled-xdr-m5-max-18cpu-40gpu-128gb-16tb-nano-140w",
-      "image_url": null,
-      "shop": "fptshop",
-      "product_line": "mac",
-      "source": "fptshop",
-      "specs": {
-        "model_type": "MacBook Pro",
-        "chip": "M5",
-        "chip_variant": "Max",
-        "screen_size": "16\"",
-        "cpu_cores": 18,
-        "gpu_cores": 40,
-        "ram_gb": 128,
-        "storage_gb": 16384,
-        "storage_display": "16TB",
-        "year": null
-      },
-      "product_id": "m5-max-pro-16-128-16tb",
-      "clean_name": "MacBook Pro 16\" M5 Max 18C 40G 128GB 16TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7531,7 +7504,7 @@
       },
       "product_id": "m6-mini-16-256gb",
       "clean_name": "Mac mini M6 12C 12G 16GB 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7558,7 +7531,7 @@
       },
       "product_id": "m4-mini-16-512gb",
       "clean_name": "Mac mini M4 10C 10G 16GB 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7585,7 +7558,7 @@
       },
       "product_id": "m6-mini-16-512gb",
       "clean_name": "Mac mini M6 12C 12G 16GB 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7612,7 +7585,7 @@
       },
       "product_id": "m4-imac-24-16-256gb",
       "clean_name": "iMac 24\" M4 10C 10G 16GB 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7639,7 +7612,7 @@
       },
       "product_id": "m6-imac-24-16-256gb",
       "clean_name": "iMac 24\" M6 10C 10G 16GB 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7666,7 +7639,7 @@
       },
       "product_id": "m4-imac-24-16-256gb",
       "clean_name": "iMac 24\" M4 8C 8G 16GB 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7693,7 +7666,7 @@
       },
       "product_id": "m5-pro-mini-24-512gb",
       "clean_name": "Mac mini M5 Pro 15C 16G 24GB 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7720,7 +7693,7 @@
       },
       "product_id": "m6-imac-24-16-512gb",
       "clean_name": "iMac 24\" M6 12C 12G 16GB 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7747,7 +7720,7 @@
       },
       "product_id": "m6-imac-24-16-256gb",
       "clean_name": "iMac 24\" M6 12C 12G 16GB 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7774,7 +7747,7 @@
       },
       "product_id": "m6-imac-24-24-512gb",
       "clean_name": "iMac 24\" M6 12C 12G 24GB 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7801,7 +7774,7 @@
       },
       "product_id": "m5-max-studio-36-512gb",
       "clean_name": "Mac Studio M5 Max 18C 32G 36GB 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7828,7 +7801,34 @@
       },
       "product_id": "m4-mini-16-256gb",
       "clean_name": "Mac mini M4 10C 10G 16GB 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
+      "stale": false
+    },
+    {
+      "model": "Mac Studio M5 Ultra 30CPU/64GPU/96GB/1TB",
+      "raw_name": "Mac Studio M5 Ultra 30CPU/64GPU/96GB/1TB",
+      "price_vnd": 157990000,
+      "price_text": "157.990.000đ",
+      "url": "https://fptshop.com.vn/may-tinh-de-ban/mac-studio-m5-ultra-30cpu-64gpu-96gb-1tb",
+      "image_url": null,
+      "shop": "fptshop",
+      "product_line": "mac",
+      "source": "fptshop",
+      "specs": {
+        "model_type": "Mac Studio",
+        "chip": "M5",
+        "chip_variant": "Ultra",
+        "screen_size": null,
+        "cpu_cores": 30,
+        "gpu_cores": 64,
+        "ram_gb": 96,
+        "storage_gb": 1024,
+        "storage_display": "1TB",
+        "year": null
+      },
+      "product_id": "m5-ultra-studio-96-1tb",
+      "clean_name": "Mac Studio M5 Ultra 30C 64G 96GB 1TB",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7855,7 +7855,7 @@
       },
       "product_id": "m6-imac-24-16-256gb",
       "clean_name": "iMac 24\" M6 12C 12G 16GB 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7882,7 +7882,7 @@
       },
       "product_id": "iphone-duo-256gb",
       "clean_name": "iPhone Duo 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7909,7 +7909,7 @@
       },
       "product_id": "iphone-duo-512gb",
       "clean_name": "iPhone Duo 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7936,7 +7936,7 @@
       },
       "product_id": "iphone-duo-1tb",
       "clean_name": "iPhone Duo 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -7963,15 +7963,15 @@
       },
       "product_id": "iphone-duo-2tb",
       "clean_name": "iPhone Duo 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
       "model": "iPhone 18 Pro Max 256GB",
-      "raw_name": "iPhone 18 Pro Max 256GB Đỏ Burgundy MJXQ4X/A",
+      "raw_name": "iPhone 18 Pro Max 256GB Băng Thanh MJXR4X/A",
       "price_vnd": 41490000,
       "price_text": "41490000",
-      "url": "https://fptshop.com.vn/dien-thoai/iphone-18-pro-max?sku=00930829",
+      "url": "https://fptshop.com.vn/dien-thoai/iphone-18-pro-max?sku=00930828",
       "image_url": null,
       "shop": "fptshop",
       "product_line": "iphone",
@@ -7990,7 +7990,7 @@
       },
       "product_id": "iphone-18-pro-max-256gb",
       "clean_name": "iPhone 18 Pro Max 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8017,7 +8017,7 @@
       },
       "product_id": "iphone-18-pro-max-512gb",
       "clean_name": "iPhone 18 Pro Max 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8044,7 +8044,7 @@
       },
       "product_id": "iphone-18-pro-max-1tb",
       "clean_name": "iPhone 18 Pro Max 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8071,7 +8071,7 @@
       },
       "product_id": "iphone-18-pro-max-2tb",
       "clean_name": "iPhone 18 Pro Max 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8098,7 +8098,7 @@
       },
       "product_id": "iphone-18-pro-256gb",
       "clean_name": "iPhone 18 Pro 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8125,7 +8125,7 @@
       },
       "product_id": "iphone-18-pro-512gb",
       "clean_name": "iPhone 18 Pro 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8152,7 +8152,7 @@
       },
       "product_id": "iphone-18-pro-1tb",
       "clean_name": "iPhone 18 Pro 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8179,15 +8179,15 @@
       },
       "product_id": "iphone-18-pro-2tb",
       "clean_name": "iPhone 18 Pro 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
       "model": "iPhone 17 Pro Max 256GB",
-      "raw_name": "iPhone 17 Pro Max 256GB Cam Vũ Trụ",
+      "raw_name": "iPhone 17 Pro Max 256GB Bạc",
       "price_vnd": 33990000,
       "price_text": "33990000",
-      "url": "https://fptshop.com.vn/dien-thoai/iphone-17-pro-max-256gb",
+      "url": "https://fptshop.com.vn/dien-thoai/iphone-17-pro-max-256gb?sku=00921799",
       "image_url": null,
       "shop": "fptshop",
       "product_line": "iphone",
@@ -8206,7 +8206,7 @@
       },
       "product_id": "iphone-17-pro-max-256gb",
       "clean_name": "iPhone 17 Pro Max 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8233,7 +8233,7 @@
       },
       "product_id": "iphone-17-pro-max-512gb",
       "clean_name": "iPhone 17 Pro Max 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8260,7 +8260,7 @@
       },
       "product_id": "iphone-17-pro-max-1tb",
       "clean_name": "iPhone 17 Pro Max 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8287,7 +8287,7 @@
       },
       "product_id": "iphone-17-pro-max-2tb",
       "clean_name": "iPhone 17 Pro Max 2TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8314,7 +8314,7 @@
       },
       "product_id": "iphone-17-pro-256gb",
       "clean_name": "iPhone 17 Pro 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8341,7 +8341,7 @@
       },
       "product_id": "iphone-17-pro-1tb",
       "clean_name": "iPhone 17 Pro 1TB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8368,7 +8368,7 @@
       },
       "product_id": "iphone-17-pro-512gb",
       "clean_name": "iPhone 17 Pro 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8395,14 +8395,14 @@
       },
       "product_id": "iphone-17-256gb",
       "clean_name": "iPhone 17 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
       "model": "iPhone 17 512GB",
       "raw_name": "iPhone 17 512GB Tím Oải Hương",
-      "price_vnd": 33990000,
-      "price_text": "33990000",
+      "price_vnd": 33690000,
+      "price_text": "33690000",
       "url": "https://fptshop.com.vn/dien-thoai/iphone-17-512gb",
       "image_url": null,
       "shop": "fptshop",
@@ -8422,7 +8422,7 @@
       },
       "product_id": "iphone-17-512gb",
       "clean_name": "iPhone 17 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8449,34 +8449,7 @@
       },
       "product_id": "iphone-air-256gb",
       "clean_name": "iPhone Air 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
-      "stale": false
-    },
-    {
-      "model": "iPhone Air 512GB",
-      "raw_name": "iPhone Air 512GB Xanh Da Trời",
-      "price_vnd": 29990000,
-      "price_text": "29990000",
-      "url": "https://fptshop.com.vn/dien-thoai/iphone-air-512gb",
-      "image_url": null,
-      "shop": "fptshop",
-      "product_line": "iphone",
-      "source": "fptshop-iphone",
-      "specs": {
-        "model_type": "iPhone Air",
-        "chip": null,
-        "chip_variant": null,
-        "screen_size": null,
-        "cpu_cores": null,
-        "gpu_cores": null,
-        "ram_gb": null,
-        "storage_gb": 512,
-        "storage_display": "512GB",
-        "year": null
-      },
-      "product_id": "iphone-air-512gb",
-      "clean_name": "iPhone Air 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8503,7 +8476,7 @@
       },
       "product_id": "iphone-16-plus-128gb",
       "clean_name": "iPhone 16 Plus 128GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8530,7 +8503,7 @@
       },
       "product_id": "iphone-16-plus-256gb",
       "clean_name": "iPhone 16 Plus 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8557,7 +8530,7 @@
       },
       "product_id": "iphone-16-plus-512gb",
       "clean_name": "iPhone 16 Plus 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8584,7 +8557,7 @@
       },
       "product_id": "iphone-16-128gb",
       "clean_name": "iPhone 16 128GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8611,7 +8584,7 @@
       },
       "product_id": "iphone-16-256gb",
       "clean_name": "iPhone 16 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8638,7 +8611,7 @@
       },
       "product_id": "iphone-16-512gb",
       "clean_name": "iPhone 16 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8665,7 +8638,7 @@
       },
       "product_id": "iphone-17e-512gb",
       "clean_name": "iPhone 17e 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8692,7 +8665,7 @@
       },
       "product_id": "iphone-17e-256gb",
       "clean_name": "iPhone 17e 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8719,7 +8692,7 @@
       },
       "product_id": "iphone-16e-128gb",
       "clean_name": "iPhone 16e 128GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8746,7 +8719,7 @@
       },
       "product_id": "iphone-16e-512gb",
       "clean_name": "iPhone 16e 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8773,7 +8746,7 @@
       },
       "product_id": "iphone-15-128gb",
       "clean_name": "iPhone 15 128GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8800,7 +8773,7 @@
       },
       "product_id": "iphone-15-256gb",
       "clean_name": "iPhone 15 256GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     },
     {
@@ -8827,12 +8800,12 @@
       },
       "product_id": "iphone-15-512gb",
       "clean_name": "iPhone 15 512GB",
-      "scraped_at": "2026-12-17T00:00:07.405798",
+      "scraped_at": "2026-12-19T00:00:07.361580",
       "stale": false
     }
   ],
   "summary": {
-    "total_products": 327,
+    "total_products": 326,
     "by_shop": {
       "cellphones": {
         "count": 85,
@@ -8866,13 +8839,13 @@
         "count": 68,
         "success": true,
         "status": "fresh",
-        "scraped_at": "2026-12-17T00:00:07.405798"
+        "scraped_at": "2026-12-19T00:00:07.361580"
       },
       "fptshop-iphone": {
-        "count": 36,
+        "count": 35,
         "success": true,
         "status": "fresh",
-        "scraped_at": "2026-12-17T00:00:07.405798"
+        "scraped_at": "2026-12-19T00:00:07.361580"
       }
     },
     "errors": [
