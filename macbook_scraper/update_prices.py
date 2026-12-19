@@ -3,6 +3,8 @@
 Automated Price Update Script
 Runs scrapers and updates the latest_products.json file for the Next.js API
 """
+import argparse
+import importlib
 import json
 import sys
 import os
@@ -12,21 +14,22 @@ from pathlib import Path
 # Add scrapers directory to path
 sys.path.insert(0, str(Path(__file__).parent))
 
-from scrapers.cellphones_scraper import CellphonesScraper, CellphonesIphoneScraper
-from scrapers.shopdunk_scraper import ShopDunkScraper, ShopDunkIphoneScraper
+# Every validation source (BaseScraper.source) and the class that scrapes it,
+# in run order. Loaded only when run: the cloud job scrapes CellphoneS without
+# installing the browsers the other shops need.
+SCRAPERS = {
+    'cellphones': ('scrapers.cellphones_scraper', 'CellphonesScraper'),
+    'shopdunk': ('scrapers.shopdunk_scraper', 'ShopDunkScraper'),
+    'cellphones-iphone': ('scrapers.cellphones_scraper', 'CellphonesIphoneScraper'),
+    'shopdunk-iphone': ('scrapers.shopdunk_scraper', 'ShopDunkIphoneScraper'),
+    'fptshop': ('scrapers.fptshop_scraper', 'FPTShopScraper'),
+    'fptshop-iphone': ('scrapers.fptshop_scraper', 'FPTShopIphoneScraper'),
+}
+# TopZone is not scraped: its site is unreachable from the scraper's network.
 
-# Optional: Try to import FPT and TopZone (may fail due to blocks)
-try:
-    from scrapers.fptshop_scraper import FPTShopScraper, FPTShopIphoneScraper
-    FPTSHOP_AVAILABLE = True
-except:
-    FPTSHOP_AVAILABLE = False
-
-try:
-    from scrapers.topzone_scraper import TopZoneScraper
-    TOPZONE_AVAILABLE = False  # Disable by default due to timeouts
-except:
-    TOPZONE_AVAILABLE = False
+# Indian prices are refreshed together with this source, i.e. by full runs on
+# the Mac and never by the cloud job or a run that only catches up one shop.
+INDIA_RUNS_WITH = 'fptshop'
 
 
 # Absolute per-shop floors, set from fresh live scrape runs on 2026-09-12,
@@ -99,6 +102,7 @@ class PriceUpdater:
         self.output_dir = Path(output_dir) if output_dir else Path(__file__).parent / "output"
         self.output_dir.mkdir(exist_ok=True)
         self.failed_dir = self.output_dir / "failed"
+        self.attempted = []
 
         self.results = {
             'timestamp': datetime.now().isoformat(),
@@ -110,14 +114,15 @@ class PriceUpdater:
             }
         }
 
-    def run_scraper(self, scraper_class, shop_name):
-        """Run a scraper and collect results"""
+    def run_scraper(self, shop_name):
+        """Run one source's scraper and collect its results"""
         print(f"\n{'='*80}")
         print(f"Running {shop_name} scraper...")
         print(f"{'='*80}")
 
         try:
-            scraper = scraper_class()
+            module, class_name = SCRAPERS[shop_name]
+            scraper = getattr(importlib.import_module(module), class_name)()
             result = scraper.scrape()
 
             if result.get('success') and result.get('products'):
@@ -259,8 +264,20 @@ class PriceUpdater:
             previous_scraped_at = previous_info.get('scraped_at') or previous_timestamp
 
             if info is None:
-                reason = 'not run this time'
-            elif not info.get('success'):
+                # Not part of this run (the Mac and the cloud job each
+                # scrape some shops): nothing failed, so keep it as it was.
+                untouched = previous_by_shop.get(shop, [])
+                for p in untouched:
+                    p.setdefault('scraped_at', previous_scraped_at)
+                final_products += untouched
+                final_summary[shop] = {
+                    **previous_info,
+                    'scraped_at': previous_info.get('scraped_at', previous_timestamp),
+                    'attempted_at': previous_info.get('attempted_at') or previous_timestamp,
+                }
+                continue
+
+            if not info.get('success'):
                 reason = info.get('error', 'scrape failed')
             else:
                 accepted, reason, skipped = self._validate_shop(
@@ -276,6 +293,7 @@ class PriceUpdater:
                 final_summary[shop] = {
                     'count': len(accepted), 'success': True,
                     'status': 'fresh', 'scraped_at': run_timestamp,
+                    'attempted_at': run_timestamp,
                 }
                 if skipped:
                     final_summary[shop]['skipped_incomplete'] = skipped
@@ -283,10 +301,7 @@ class PriceUpdater:
                 continue
 
             carried = previous_by_shop.get(shop, [])
-            if info is None and not carried:
-                continue
-            if info is not None:
-                rejections.append(f"{shop}: {reason}")
+            rejections.append(f"{shop}: {reason}")
             for p in carried:
                 p.setdefault('scraped_at', previous_scraped_at)
                 p['stale'] = True
@@ -295,10 +310,11 @@ class PriceUpdater:
                 'count': len(carried), 'success': False,
                 'status': 'carried_forward' if carried else 'missing',
                 'scraped_at': previous_scraped_at if carried else None,
+                'attempted_at': run_timestamp,
                 'error': reason,
             }
 
-        if not any(s['status'] == 'fresh' for s in final_summary.values()):
+        if not any(final_summary[shop]['status'] == 'fresh' for shop in attempted):
             reasons = rejections or ['no shop produced fresh data']
             failed_file = self._write_failed_attempt(reasons)
             print(f"\n❌ Validation gate REJECTED this run — no shop produced acceptable fresh data")
@@ -364,6 +380,9 @@ class PriceUpdater:
         icons = {'fresh': '✅', 'carried_forward': '⚠️ ', 'missing': '❌'}
         for shop, info in self.results['summary']['by_shop'].items():
             status = info.get('status', 'fresh' if info['success'] else 'missing')
+            if shop not in self.attempted:
+                print(f"  ·  {shop}: {info['count']} products (not part of this run)")
+                continue
             print(f"  {icons.get(status, '❌')} {shop}: {info['count']} products ({status})")
             if not info['success']:
                 print(f"     Error: {info.get('error', 'Unknown')}")
@@ -373,37 +392,39 @@ class PriceUpdater:
 
         print(f"{'='*80}\n")
 
-    def run(self, include_all=False):
-        """Run all scrapers and update prices"""
+    def due_sources(self, min_age_hours, now=None):
+        """Sources last tried at least `min_age_hours` ago. Counted from the
+        last try, not the last success: a shop that keeps refusing us is
+        asked again at the normal pace, not on every wake-up."""
+        now = now or datetime.now()
+        previous = self._load_previous() or {}
+        summary = previous.get('summary', {}).get('by_shop', {})
+        due = []
+        for source in SCRAPERS:
+            last = summary.get(source, {}).get('attempted_at') or (
+                previous.get('timestamp') if source in summary else None
+            )
+            try:
+                age_hours = (now - datetime.fromisoformat(last)).total_seconds() / 3600
+            except (TypeError, ValueError):
+                age_hours = None
+            if age_hours is None or age_hours >= min_age_hours:
+                due.append(source)
+        return due
+
+    def run(self, sources=None):
+        """Scrape `sources` (default: all) and update prices"""
         print("\n🚀 Starting automated price update...")
         print(f"Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
-        # Always run the reliable scrapers. Names are validation sources
-        # (BaseScraper.source): a shop's Macs and iPhones are separate units.
-        self.run_scraper(CellphonesScraper, 'cellphones')
-        self.run_scraper(ShopDunkScraper, 'shopdunk')
-        self.run_scraper(CellphonesIphoneScraper, 'cellphones-iphone')
-        self.run_scraper(ShopDunkIphoneScraper, 'shopdunk-iphone')
-
-        # FPTShop: fixed 2026-09-12 (see fptshop_scraper.py) — the challenge-
-        # wait logic was declaring a still-resolving Cloudflare challenge a
-        # hard failure, and the selectors were stale after a site redesign.
-        # Verified live: 51/51 products across all 5 pages, first page did
-        # one browser solve (~5s), the other 4 reused the cached session.
-        # No longer gated behind --all.
-        if FPTSHOP_AVAILABLE:
-            self.run_scraper(FPTShopScraper, 'fptshop')
-            self.run_scraper(FPTShopIphoneScraper, 'fptshop-iphone')
-
-        # TopZone: still gated behind --all, not yet fixed (Phase 5 continues).
-        if include_all:
-            if TOPZONE_AVAILABLE:
-                print("\n⚠️  Warning: TopZone usually times out")
-                self.run_scraper(TopZoneScraper, 'topzone')
+        self.attempted = list(sources or SCRAPERS)
+        for source in self.attempted:
+            self.run_scraper(source)
 
         # Indian prices for the "cheaper than India" comparison. Separate
         # file, own safeguards, and it can never fail the Vietnam update.
-        self.update_india_prices()
+        if INDIA_RUNS_WITH in self.attempted:
+            self.update_india_prices()
 
         # Validate + save results. A ValidationFailure means the gate
         # rejected the write on purpose (see save_results/validate_results)
@@ -425,24 +446,37 @@ class PriceUpdater:
         return 0 if success else 1
 
 
+def parse_sources(value):
+    sources = [s.strip() for s in value.split(',') if s.strip()]
+    unknown = [s for s in sources if s not in SCRAPERS]
+    if unknown or not sources:
+        raise argparse.ArgumentTypeError(f"unknown source(s): {', '.join(unknown) or '(none given)'}")
+    return sources
+
+
 def main():
     """Main entry point"""
-    import argparse
-
     parser = argparse.ArgumentParser(description='Update Mac and iPhone prices from Vietnamese retailers')
-    parser.add_argument('--all', action='store_true',
-                       help='Include FPTShop and TopZone (usually blocked/timeout)')
+    parser.add_argument('--sources', type=parse_sources, metavar='A,B',
+                       help=f"Only scrape these (of: {', '.join(SCRAPERS)})")
+    parser.add_argument('--list-due', type=float, metavar='HOURS',
+                       help='Print the sources last tried at least HOURS ago (or "none") and exit')
     parser.add_argument('--quiet', action='store_true',
                        help='Minimal output')
 
     args = parser.parse_args()
+
+    if args.list_due is not None:
+        due = [s for s in PriceUpdater().due_sources(args.list_due) if s in (args.sources or SCRAPERS)]
+        print(','.join(due) or 'none')
+        return
 
     # Redirect output if quiet mode
     if args.quiet:
         sys.stdout = open(os.devnull, 'w')
 
     updater = PriceUpdater()
-    exit_code = updater.run(include_all=args.all)
+    exit_code = updater.run(sources=args.sources)
 
     sys.exit(exit_code)
 

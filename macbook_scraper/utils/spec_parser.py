@@ -15,6 +15,7 @@ class SpecParser:
         (r'\bMac\s*mini\b', 'Mac mini'),
         (r'\biMac\b', 'iMac'),
         (r'\bMac\s*Studio\b', 'Mac Studio'),
+        (r'\bMac\s*Pro\b', 'Mac Pro'),
     ]
 
     def __init__(self):
@@ -152,7 +153,7 @@ class SpecParser:
 
     def _extract_model_type(self, name: str) -> str:
         """Extract the product line: MacBook Air/Pro/Neo, Mac mini, iMac,
-        Mac Studio."""
+        Mac Studio, Mac Pro."""
         # Desktops first: "Mac mini M5 Pro" must not fall through to the
         # bare "pro" check below and become a MacBook Pro.
         for pattern, model_type in self.DESKTOP_MODEL_TYPES:
@@ -186,11 +187,15 @@ class SpecParser:
         if match:
             return f"{match.group(1)}\""
         # Shops also write the size bare, straight after the model type —
-        # CellphoneS lists "MacBook Pro 14 M5 10CPU ...". The lookahead keeps
+        # CellphoneS lists "MacBook Pro 14 M5 10CPU ...", "MacBook Pro PROLED
+        # XDR 14 M5 PRO ..." and "iMac 24 2026 M6 ...". The lookahead keeps
         # "MacBook Pro 16GB" or "MacBook Air 13.6" from matching.
-        match = re.search(r'MacBook\s+(?:Air|Pro|Neo)\s+(1[3-6])(?![\w.])', name, re.IGNORECASE)
+        match = re.search(
+            r'(?:MacBook\s+(?:Air|Pro|Neo)(?:\s+PROLED\s+XDR)?\s+(1[3-6])|\biMac\s+(2[4-9]))(?![\w.])',
+            name, re.IGNORECASE,
+        )
         if match:
-            return f"{match.group(1)}\""
+            return f"{match.group(1) or match.group(2)}\""
         return None
 
     def _extract_cpu_cores(self, name: str) -> Optional[int]:
@@ -272,8 +277,12 @@ class SpecParser:
         # Fallback: Find all GB/TB mentions and assume last one (after RAM) is storage
         # This handles formats like "16GB 512GB" where first is RAM, second is storage
         all_storage_matches = list(re.finditer(r'(\d+)\s*(GB|TB)(?!\s*RAM)', name, re.IGNORECASE))
-        if len(all_storage_matches) >= 2:
-            # If we have 2+ matches, the last one is likely storage
+        # A name that labels its RAM ("8GB RAM 512GB") leaves one size, which
+        # can only be storage. A lone unlabeled size stays RAM: ShopDunk's
+        # "MacBook Pro (M5 Pro) 14 inch ..., 24GB" names carry no storage.
+        has_labeled_ram = re.search(r'\d+\s*GB\s*RAM', name, re.IGNORECASE)
+        if len(all_storage_matches) >= 2 or (all_storage_matches and has_labeled_ram):
+            # With 2+ matches, the last one is likely storage
             last_match = all_storage_matches[-1]
             value = int(last_match.group(1))
             unit = last_match.group(2).upper()
@@ -341,7 +350,9 @@ class SpecParser:
 
         # Model type
         if model_type:
-            if 'Air' in model_type:
+            if model_type == 'Mac Pro':
+                parts.append('macpro')
+            elif 'Air' in model_type:
                 parts.append('air')
             elif 'Pro' in model_type:
                 parts.append('pro')

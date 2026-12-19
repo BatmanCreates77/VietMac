@@ -14,6 +14,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import pytest
+import requests
 
 REPO_ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(REPO_ROOT / "macbook_scraper"))
@@ -100,115 +101,103 @@ def test_product_schema_shape(shop, scraper_cls):
         assert product['product_line'] == scraper_cls.product_line
 
 
-def test_cellphones_playwright_fetch_preserves_encoding():
-    """Regression test for a real bug caught live 2026-09-19: the old code
-    did `return content.encode('utf-8')` on Playwright's page.content()
-    (which is already a correctly-decoded str), forcing BeautifulSoup to
-    guess the byte encoding when parsing — it guessed wrong for Vietnamese
-    text, producing mojibake ("Chính hãng" -> "Ch√≠nh h√£ng") and, worse,
-    silently dropping the price element on 4 of 17 products, which is
-    exactly what the validation gate is supposed to catch (and did — the
-    scraper itself should still get this right so the gate isn't the only
-    line of defense). Asserts the fetch returns the str unchanged, with no
-    encode/decode round-trip in between."""
-    vietnamese_text = "MacBook Pro 14 M5 10CPU 10GPU 16GB 1TB | Chính hãng Apple Việt Nam"
-
-    mock_page = MagicMock()
-    mock_page.content.return_value = f"<html><body>{vietnamese_text}</body></html>"
-    # No "show more" button to click, and every card already priced.
-    mock_page.evaluate.side_effect = lambda js: 0 if js == CellphonesScraper.UNPRICED_CARDS_JS else False
-
-    mock_context = MagicMock()
-    mock_context.new_page.return_value = mock_page
-
-    mock_browser = MagicMock()
-    mock_browser.new_context.return_value = mock_context
-
-    mock_playwright_instance = MagicMock()
-    mock_playwright_instance.chromium.launch.return_value = mock_browser
-
-    mock_sync_playwright_cm = MagicMock()
-    mock_sync_playwright_cm.__enter__.return_value = mock_playwright_instance
-
-    with patch("scrapers.cellphones_scraper.sync_playwright", return_value=mock_sync_playwright_cm):
-        scraper = CellphonesScraper()
-        html = scraper._fetch_with_playwright("https://example.com/fake", retry=1)
-
-    assert isinstance(html, str), "fetch must return str, not re-encoded bytes"
-    assert vietnamese_text in html, "Vietnamese text must survive unchanged, no mojibake"
+def api_response(products=None, status=200, errors=None):
+    response = MagicMock(status_code=status)
+    response.json.return_value = {'data': {'products': products}, 'errors': errors}
+    if status >= 400:
+        response.raise_for_status.side_effect = requests.HTTPError(f"{status} refused")
+    return response
 
 
-class FakeCellphonesPage:
-    """Listing with `hidden` products behind "show more" (20 per click) and
-    prices that fill in over successive checks."""
-
-    def __init__(self, shown, hidden, unpriced_checks):
-        self.shown, self.hidden = shown, hidden
-        self.unpriced_checks = list(unpriced_checks)
-        self.clicks = 0
-
-    def locator(self, selector):
-        count = MagicMock()
-        count.count.return_value = self.shown
-        return count
-
-    def evaluate(self, js):
-        if js == CellphonesScraper.CLICK_SHOW_MORE_JS:
-            if not self.hidden:
-                return False
-            batch = min(20, self.hidden)
-            self.shown, self.hidden = self.shown + batch, self.hidden - batch
-            self.clicks += 1
-            return True
-        if js == CellphonesScraper.UNPRICED_CARDS_JS:
-            return self.unpriced_checks.pop(0) if len(self.unpriced_checks) > 1 else self.unpriced_checks[0]
-        raise AssertionError(f"unexpected script: {js}")
-
-    def wait_for_function(self, js, timeout):
-        pass
+def api_product(name, price=0, special_price=0):
+    return {
+        'general': {'product_id': 1, 'name': name, 'url_path': 'some-mac.html'},
+        'filterable': {'price': price, 'special_price': special_price, 'thumbnail': '/a/b.png'},
+    }
 
 
-def test_cellphones_expands_show_more_until_everything_is_listed():
-    """laptop/mac.html showed 20 of 75 products until "Xem thêm" had been
-    clicked 3 times (2026-10-01)."""
-    page = FakeCellphonesPage(shown=20, hidden=55, unpriced_checks=[0])
-    CellphonesScraper()._expand_listing(page)
-    assert (page.shown, page.clicks) == (75, 3)
+def test_cellphones_reads_every_page_of_the_category():
+    full = [api_product("MacBook Air M5", 1)] * CellphonesScraper.PAGE_SIZE
+    with patch("scrapers.cellphones_scraper.requests.post",
+               side_effect=[api_response(full), api_response(full[:3])]) as post, \
+         patch("scrapers.cellphones_scraper.time.sleep"):
+        html = CellphonesScraper().fetch_html('https://cellphones.com.vn/laptop/mac.html')
+    assert len(json.loads(html)) == CellphonesScraper.PAGE_SIZE + 3
+    assert post.call_count == 2
+    assert 'VietMacBot' in post.call_args.kwargs['headers']['User-Agent']
 
 
-def test_cellphones_waits_for_prices_to_fill_in():
-    page = FakeCellphonesPage(shown=20, hidden=0, unpriced_checks=[12, 3, 0])
-    with patch("scrapers.cellphones_scraper.time.sleep") as sleep:
-        CellphonesScraper()._wait_for_prices(page)
-    assert sleep.call_count == 2
-    assert page.unpriced_checks == [0]
+@pytest.mark.parametrize("answer", [
+    api_response(status=403),
+    # GraphQL puts failures in a 200 answer; it must not read as "0 products".
+    api_response(products=None, errors=[{'message': 'boom'}]),
+])
+def test_cellphones_refused_or_broken_answer_is_a_failure(answer):
+    with patch("scrapers.cellphones_scraper.requests.post", return_value=answer), \
+         patch("scrapers.cellphones_scraper.time.sleep"):
+        result = CellphonesScraper().scrape()
+    assert result['success'] is False
 
 
-def test_shopdunk_removed_listing_page_fails_fast():
-    """Real case 2026-10-01: /macbook-pro-m4 and /macbook-air-m4 began 404ing
-    after the M5 launch, and each cost ~9 minutes per run in selector
-    timeouts + retry backoff. A missing page must fail on the first attempt
-    without waiting for products that will never appear."""
-    mock_response = MagicMock(status=404)
-    mock_page = MagicMock(url="https://shopdunk.com/page-not-found")
-    mock_page.goto.return_value = mock_response
-    mock_context = MagicMock()
-    mock_context.new_page.return_value = mock_page
-    mock_browser = MagicMock()
-    mock_browser.new_context.return_value = mock_context
-    mock_pw = MagicMock()
-    mock_pw.chromium.launch.return_value = mock_browser
-    mock_cm = MagicMock()
-    mock_cm.__enter__.return_value = mock_pw
+@pytest.mark.parametrize("price, special_price, expected", [
+    (35990000.0, 34890000.0, 34890000),  # on sale
+    (79990000.0, 0, 79990000),           # not on sale: special_price is 0
+    (0, 0, None),                        # no published price
+])
+def test_cellphones_price_shown_on_the_page(price, special_price, expected):
+    html = json.dumps([api_product("MacBook Pro 14 M5 | Chính hãng Apple Việt Nam", price, special_price)])
+    product, = CellphonesScraper().parse_products(html)
+    assert product['price_vnd'] == expected
+    assert product['model'] == "MacBook Pro 14 M5"
+    assert product['url'] == "https://cellphones.com.vn/some-mac.html"
 
-    with patch("scrapers.shopdunk_scraper.sync_playwright", return_value=mock_cm) as sync_pw, \
-         patch("scrapers.shopdunk_scraper.time.sleep") as sleep:
-        html = ShopDunkScraper().fetch_html("https://shopdunk.com/macbook-pro-m4")
 
-    assert html is None
-    assert sync_pw.call_count == 1, "no retries for a page that's gone"
-    mock_page.wait_for_selector.assert_not_called()
-    sleep.assert_not_called()
+def shopdunk_chrome(pages):
+    """Fake Playwright whose page answers goto() from {url: (status, html)}."""
+    page = MagicMock()
+
+    def goto(url, **kwargs):
+        status, page.content.return_value = pages[url]
+        return MagicMock(status=status)
+
+    page.goto.side_effect = goto
+    playwright = MagicMock()
+    playwright.chromium.launch.return_value.new_page.return_value = page
+    manager = MagicMock()
+    manager.__enter__.return_value = playwright
+    manager.__exit__.return_value = False
+    return page, playwright, manager
+
+
+def test_shopdunk_reads_every_listing_page_undisguised(no_sleep):
+    pager = '<a href="/mac?page=2">2</a><a href="/mac?page=3">3</a>'
+    page, playwright, manager = shopdunk_chrome({
+        "https://shopdunk.com/mac": (200, "ONE" + pager),
+        "https://shopdunk.com/mac?page=2": (200, "TWO" + pager),
+        "https://shopdunk.com/mac?page=3": (200, "THREE" + pager),
+    })
+    with patch("scrapers.shopdunk_scraper.sync_playwright", return_value=manager):
+        html = ShopDunkScraper().fetch_html("https://shopdunk.com/mac")
+    assert all(word in html for word in ("ONE", "TWO", "THREE"))
+    playwright.chromium.launch.assert_called_once_with(channel='chrome', headless=False)
+
+
+def test_shopdunk_stops_at_once_when_blocked(no_sleep):
+    page, playwright, manager = shopdunk_chrome({"https://shopdunk.com/mac": (403, "blocked")})
+    with patch("scrapers.shopdunk_scraper.sync_playwright", return_value=manager):
+        result = ShopDunkScraper().scrape()
+    assert result['success'] is False
+    assert "403" in result['error']
+    assert page.goto.call_count == 1, "a refusal must not be retried"
+
+
+def test_shopdunk_price_is_the_current_one_not_the_crossed_out_one():
+    html = """<a href="/products/x"><img data-product-card-img="true" alt="x">
+      <p>Mac mini M6 16GB 256GB</p>
+      <span class="line-through">25.999.000₫</span><span class="bold">24.490.000₫</span></a>"""
+    product, = ShopDunkScraper().parse_products(html)
+    assert product['price_vnd'] == 24490000
+    assert product['url'] == "https://shopdunk.com/products/x"
 
 
 FPT_READY_HTML =(Path(__file__).parent / "fixtures" / "raw" / "fptshop" / "live_macbook_listing.html").read_text(encoding="utf-8")
@@ -268,6 +257,7 @@ def test_fptshop_gives_up_with_fresh_browser_per_attempt(no_sleep):
     ("Apple Mac mini M6 12CPU 12GPU 16GB 256GB 2026", True),
     ("iMac M4 2024 24 inch", True),
     ("Apple Mac Studio M5 Max 18CPU 32GPU 36GB 512GB 2026", True),
+    ("Mac Pro M2 Ultra 2023 | Chính hãng Apple Việt Nam", True),
     ("Apple Studio Display XDR 27 5K Ngàm VESA 2026", False),
     ("Studio Display", False),
     ("", False),
@@ -281,7 +271,7 @@ IPHONE_FIXTURES = Path(__file__).parent / "fixtures" / "raw"
 
 
 @pytest.mark.parametrize("scraper_cls, fixture", [
-    (CellphonesIphoneScraper, "cellphones/iphone_listing.html"),
+    (CellphonesIphoneScraper, "cellphones/iphone_listing.json"),
     (ShopDunkIphoneScraper, "shopdunk/iphone_listing.html"),
     (FPTShopIphoneScraper, "fptshop/iphone_listing.html"),
 ])

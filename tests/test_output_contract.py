@@ -20,7 +20,7 @@ sys.path.insert(0, str(REPO_ROOT / "macbook_scraper"))
 
 from update_prices import (
     PriceUpdater, ValidationFailure, MIN_PRODUCTS_PER_SHOP, MAX_DROP_RATIO,
-    STALE_THRESHOLD_HOURS,
+    SCRAPERS, STALE_THRESHOLD_HOURS,
 )
 
 
@@ -348,3 +348,59 @@ def test_mac_data_written_before_sources_existed_is_still_last_known_good(tmp_pa
     assert summary['shopdunk']['status'] == 'carried_forward'
     assert summary['shopdunk']['count'] == 30
     assert summary['cellphones']['status'] == 'fresh'
+
+
+def read_latest(output_dir):
+    return json.loads((output_dir / "latest_products.json").read_text(encoding='utf-8'))
+
+
+def test_partial_run_leaves_the_other_shops_untouched(tmp_path):
+    """The cloud job scrapes CellphoneS only. The Mac's shops did not fail,
+    so their prices must not turn stale or look freshly checked."""
+    yesterday = (datetime.now() - timedelta(hours=20)).isoformat()
+    seed_previous(tmp_path, {'cellphones': 20, 'fptshop': 30}, timestamp=yesterday)
+
+    updater = make_updater_with_results(tmp_path, {'cellphones': 20})
+    updater.save_results()
+
+    latest = read_latest(tmp_path)
+    fpt = [p for p in latest['products'] if p['shop'] == 'fptshop']
+    assert len(fpt) == 30
+    assert all(p['scraped_at'] == yesterday and not p.get('stale') for p in fpt)
+    summary = latest['summary']['by_shop']
+    assert summary['fptshop']['scraped_at'] == yesterday
+    assert summary['fptshop']['success'] is True
+    assert summary['cellphones']['status'] == 'fresh'
+
+
+def test_partial_run_that_fails_writes_nothing_despite_other_fresh_shops(tmp_path):
+    seed_previous(tmp_path, {'cellphones': 20, 'fptshop': 30})
+    make_updater_with_results(tmp_path, {'fptshop': 30}).save_results()
+    before = (tmp_path / "latest_products.json").read_bytes()
+
+    updater = PriceUpdater(output_dir=tmp_path)
+    updater.results['summary']['by_shop']['cellphones'] = {'count': 0, 'success': False, 'error': 'refused'}
+    with pytest.raises(ValidationFailure):
+        updater.save_results()
+    assert (tmp_path / "latest_products.json").read_bytes() == before
+
+
+def test_due_sources_counts_from_the_last_try_of_each_shop(tmp_path):
+    now = datetime.now()
+    hours_ago = lambda h: (now - timedelta(hours=h)).isoformat()
+    (tmp_path / "latest_products.json").write_text(json.dumps({
+        'timestamp': hours_ago(1), 'products': [], 'summary': {'by_shop': {
+            'cellphones': {'attempted_at': hours_ago(20)},
+            # Old prices, but tried 10h ago: a shop refusing us isn't hammered.
+            'shopdunk': {'scraped_at': hours_ago(700), 'attempted_at': hours_ago(10)},
+            'fptshop': {'attempted_at': hours_ago(50)},
+            # Written before attempted_at existed: the file's own time counts.
+            'fptshop-iphone': {'scraped_at': hours_ago(700)},
+            'cellphones-iphone': {'attempted_at': hours_ago(1)},
+        }},
+    }))
+    assert PriceUpdater(output_dir=tmp_path).due_sources(44, now) == ['shopdunk-iphone', 'fptshop']
+
+
+def test_everything_is_due_without_a_previous_file(tmp_path):
+    assert PriceUpdater(output_dir=tmp_path).due_sources(44) == list(SCRAPERS)

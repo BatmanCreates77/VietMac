@@ -24,6 +24,13 @@ const instrumentSerif = Instrument_Serif({
   weight: "400",
 });
 
+const SHOP_NAMES = {
+  fptshop: "FPTShop",
+  shopdunk: "ShopDunk",
+  topzone: "TopZone",
+  cellphones: "CellphoneS",
+};
+
 const PRODUCT_TABS = [
   { value: "mac", label: "Mac", icon: Laptop, headline: "a mac" },
   { value: "iphone", label: "iPhone", icon: Smartphone, headline: "an iPhone" },
@@ -35,6 +42,7 @@ export default function MacBookTracker() {
   const [loading, setLoading] = useState(false);
   const [exchangeRate, setExchangeRate] = useState(null);
   const [rateSource, setRateSource] = useState(null);
+  const [outdatedShops, setOutdatedShops] = useState([]);
   const [currency, setCurrency] = useState("INR");
   const [productLine, setProductLine] = useState("mac");
 
@@ -58,6 +66,10 @@ export default function MacBookTracker() {
   const activeTab = PRODUCT_TABS.find((t) => t.value === productLine);
   const countFor = (tab) =>
     allPrices.filter((item) => (item.productLine || "mac") === tab).length;
+
+  const outdatedHere = outdatedShops.filter(
+    (entry) => entry.productLine === productLine,
+  );
 
   const fetchPrices = async (selectedCurrency) => {
     setLoading(true);
@@ -88,6 +100,7 @@ export default function MacBookTracker() {
         setAllPrices(combinedPrices);
         setExchangeRate(data.exchangeRate);
         setRateSource(data.rateSource);
+        setOutdatedShops(data.outdatedShops || []);
         setCurrency(data.currency);
         toast.success("Prices updated successfully!");
       } else {
@@ -237,6 +250,23 @@ export default function MacBookTracker() {
                   ))}
                 </TabsList>
               </Tabs>
+              {outdatedHere.length > 0 && (
+                <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+                  Not shown because we couldn't confirm recent prices:{" "}
+                  {outdatedHere
+                    .map(({ shop, lastChecked }) => {
+                      const name = SHOP_NAMES[shop] || shop;
+                      if (!lastChecked) return name;
+                      const day = new Date(lastChecked).toLocaleDateString(
+                        "en-IN",
+                        { day: "numeric", month: "short" },
+                      );
+                      return `${name} (last checked ${day})`;
+                    })
+                    .join(", ")}
+                  .
+                </p>
+              )}
               <MacBookPricesTable
                 key={productLine}
                 productLine={productLine}
