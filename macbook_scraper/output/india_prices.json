@@ -1,9 +1,9 @@
 {
- "timestamp": "2026-12-19T11:34:17.312242",
+ "timestamp": "2026-12-21T12:05:13.681168",
  "currency": "INR",
  "sources": {
   "Apple India": {
-   "checked_at": "2026-12-19T11:34:17.312242",
+   "checked_at": "2026-12-21T12:05:13.681168",
    "status": "fresh",
    "offers": [
     {
@@ -139,7 +139,7 @@
    ]
   },
   "Flipkart": {
-   "checked_at": "2026-12-19T11:34:17.312242",
+   "checked_at": "2026-12-21T12:05:13.681168",
    "status": "fresh",
    "offers": [
     {
@@ -164,16 +164,6 @@
     },
     {
      "key": [
-      "iPhone 16 Pro Max",
-      "256GB"
-     ],
-     "source": "Flipkart",
-     "price": 134900,
-     "url": "https://www.flipkart.com/apple-iphone-16-pro-max-black-titanium-256-gb/p/itm7e75db4f27bd5",
-     "title": "Apple iPhone 16 Pro Max (Black Titanium, 256 GB)"
-    },
-    {
-     "key": [
       "iPhone 18 Pro Max",
       "512GB"
      ],
@@ -181,6 +171,16 @@
      "price": 204900,
      "url": "https://www.flipkart.com/apple-iphone-18-pro-max-glacier-512-gb/p/itmae2f6937bfaea",
      "title": "Apple iPhone 18 Pro max (Glacier, 512 GB)"
+    },
+    {
+     "key": [
+      "iPhone 16 Pro Max",
+      "256GB"
+     ],
+     "source": "Flipkart",
+     "price": 134900,
+     "url": "https://www.flipkart.com/apple-iphone-16-pro-max-black-titanium-256-gb/p/itm7e75db4f27bd5",
+     "title": "Apple iPhone 16 Pro Max (Black Titanium, 256 GB)"
     },
     {
      "key": [
@@ -209,8 +209,8 @@
      ],
      "source": "Flipkart",
      "price": 204900,
-     "url": "https://www.flipkart.com/apple-iphone-18-pro-max-burgundy-512-gb/p/itm455c3ebe49c49",
-     "title": "Apple iPhone 18 Pro max (Burgundy, 512 GB)"
+     "url": "https://www.flipkart.com/apple-iphone-18-pro-max-black-512-gb/p/itmb994d26438df8",
+     "title": "Apple iPhone 18 Pro max (Black, 512 GB)"
     },
     {
      "key": [
@@ -219,8 +219,8 @@
      ],
      "source": "Flipkart",
      "price": 204900,
-     "url": "https://www.flipkart.com/apple-iphone-18-pro-max-black-512-gb/p/itmb994d26438df8",
-     "title": "Apple iPhone 18 Pro max (Black, 512 GB)"
+     "url": "https://www.flipkart.com/apple-iphone-18-pro-max-burgundy-512-gb/p/itm455c3ebe49c49",
+     "title": "Apple iPhone 18 Pro max (Burgundy, 512 GB)"
     },
     {
      "key": [
@@ -254,6 +254,16 @@
     },
     {
      "key": [
+      "iPhone 18 Pro Max",
+      "1TB"
+     ],
+     "source": "Flipkart",
+     "price": 254900,
+     "url": "https://www.flipkart.com/apple-iphone-18-pro-max-burgundy-1-tb/p/itm935b953a6e8ad",
+     "title": "Apple iPhone 18 Pro max (Burgundy, 1 TB)"
+    },
+    {
+     "key": [
       "iPhone 17 Pro Max",
       "512GB"
      ],
@@ -271,16 +281,6 @@
      "price": 145900,
      "url": "https://www.flipkart.com/apple-iphone-17-pro-max-silver-256-gb/p/itmd38e30731883a",
      "title": "Apple iPhone 17 Pro Max (Silver, 256 GB)"
-    },
-    {
-     "key": [
-      "iPhone 18 Pro Max",
-      "1TB"
-     ],
-     "source": "Flipkart",
-     "price": 254900,
-     "url": "https://www.flipkart.com/apple-iphone-18-pro-max-burgundy-1-tb/p/itm935b953a6e8ad",
-     "title": "Apple iPhone 18 Pro max (Burgundy, 1 TB)"
     },
     {
      "key": [
@@ -304,6 +304,16 @@
     },
     {
      "key": [
+      "iPhone 17 Pro Max",
+      "256GB"
+     ],
+     "source": "Flipkart",
+     "price": 145900,
+     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-cosmic-orange-256-gb/p/itm81f3a173391c4",
+     "title": "Apple iPhone 17 Pro Max (Cosmic Orange, 256 GB)"
+    },
+    {
+     "key": [
       "iPhone 18 Pro Max",
       "2TB"
      ],
@@ -315,32 +325,12 @@
     {
      "key": [
       "iPhone 17 Pro Max",
-      "256GB"
-     ],
-     "source": "Flipkart",
-     "price": 145900,
-     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-cosmic-orange-256-gb/p/itm81f3a173391c4",
-     "title": "Apple iPhone 17 Pro Max (Cosmic Orange, 256 GB)"
-    },
-    {
-     "key": [
-      "iPhone 17 Pro Max",
       "512GB"
      ],
      "source": "Flipkart",
      "price": 165900,
      "url": "https://www.flipkart.com/apple-iphone-17-pro-max-cosmic-orange-512-gb/p/itm9610ba7d9c887",
      "title": "Apple iPhone 17 Pro Max (Cosmic Orange, 512 GB)"
-    },
-    {
-     "key": [
-      "iPhone 17 Pro Max",
-      "1TB"
-     ],
-     "source": "Flipkart",
-     "price": 185900,
-     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-cosmic-orange-1-tb/p/itm1f80bd9e45636",
-     "title": "Apple iPhone 17 Pro Max (Cosmic Orange, 1 TB)"
     },
     {
      "key": [
@@ -381,6 +371,16 @@
      "price": 185900,
      "url": "https://www.flipkart.com/apple-iphone-17-pro-max-deep-blue-1-tb/p/itm769146f0d9528",
      "title": "Apple iPhone 17 Pro Max (Deep Blue, 1 TB)"
+    },
+    {
+     "key": [
+      "iPhone 18 Pro Max",
+      "2TB"
+     ],
+     "source": "Flipkart",
+     "price": 329900,
+     "url": "https://www.flipkart.com/apple-iphone-18-pro-max-burgundy-2-tb/p/itmb6b53ecd2b579",
+     "title": "Apple iPhone 18 Pro max (Burgundy, 2 TB)"
     },
     {
      "key": [
@@ -445,6 +445,16 @@
     {
      "key": [
       "iPhone 18 Pro",
+      "512GB"
+     ],
+     "source": "Flipkart",
+     "price": 189900,
+     "url": "https://www.flipkart.com/apple-iphone-18-pro-silver-512-gb/p/itm5f321763cbf7a",
+     "title": "Apple iPhone 18 Pro (Silver, 512 GB)"
+    },
+    {
+     "key": [
+      "iPhone 18 Pro",
       "1TB"
      ],
      "source": "Flipkart",
@@ -471,16 +481,6 @@
      "price": 239900,
      "url": "https://www.flipkart.com/apple-iphone-18-pro-burgundy-1-tb/p/itm08a1e7834ce1d",
      "title": "Apple iPhone 18 Pro (Burgundy, 1 TB)"
-    },
-    {
-     "key": [
-      "iPhone 18 Pro",
-      "512GB"
-     ],
-     "source": "Flipkart",
-     "price": 189900,
-     "url": "https://www.flipkart.com/apple-iphone-18-pro-silver-512-gb/p/itm5f321763cbf7a",
-     "title": "Apple iPhone 18 Pro (Silver, 512 GB)"
     },
     {
      "key": [
@@ -714,16 +714,6 @@
     },
     {
      "key": [
-      "iPhone 17 Pro Max",
-      "1TB"
-     ],
-     "source": "Flipkart",
-     "price": 185900,
-     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-cosmic-orange-1-tb/p/itm1f80bd9e45636",
-     "title": "Apple iPhone 17 Pro Max (Cosmic Orange, 1 TB)"
-    },
-    {
-     "key": [
       "iPhone 16 Pro Max",
       "256GB"
      ],
@@ -745,22 +735,22 @@
     {
      "key": [
       "iPhone 18 Pro Max",
-      "256GB"
-     ],
-     "source": "Flipkart",
-     "price": 179900,
-     "url": "https://www.flipkart.com/apple-iphone-18-pro-max-burgundy-256-gb/p/itm1d3fdd8d79809",
-     "title": "Apple iPhone 18 Pro max (Burgundy, 256 GB)"
-    },
-    {
-     "key": [
-      "iPhone 18 Pro Max",
       "512GB"
      ],
      "source": "Flipkart",
      "price": 204900,
      "url": "https://www.flipkart.com/apple-iphone-18-pro-max-burgundy-512-gb/p/itm455c3ebe49c49",
      "title": "Apple iPhone 18 Pro max (Burgundy, 512 GB)"
+    },
+    {
+     "key": [
+      "iPhone 18 Pro Max",
+      "256GB"
+     ],
+     "source": "Flipkart",
+     "price": 179900,
+     "url": "https://www.flipkart.com/apple-iphone-18-pro-max-burgundy-256-gb/p/itm1d3fdd8d79809",
+     "title": "Apple iPhone 18 Pro max (Burgundy, 256 GB)"
     },
     {
      "key": [
@@ -924,13 +914,83 @@
     },
     {
      "key": [
-      "iPhone 16 Pro Max",
+      "iPhone 17 Pro Max",
       "256GB"
      ],
      "source": "Flipkart",
-     "price": 134900,
-     "url": "https://www.flipkart.com/apple-iphone-16-pro-max-black-titanium-256-gb/p/itm7e75db4f27bd5",
-     "title": "Apple iPhone 16 Pro Max (Black Titanium, 256 GB)"
+     "price": 145900,
+     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-deep-blue-256-gb/p/itmf29b1195d8621",
+     "title": "Apple iPhone 17 Pro Max (Deep Blue, 256 GB)"
+    },
+    {
+     "key": [
+      "iPhone 17 Pro Max",
+      "256GB"
+     ],
+     "source": "Flipkart",
+     "price": 145900,
+     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-cosmic-orange-256-gb/p/itm81f3a173391c4",
+     "title": "Apple iPhone 17 Pro Max (Cosmic Orange, 256 GB)"
+    },
+    {
+     "key": [
+      "iPhone 17 Pro Max",
+      "512GB"
+     ],
+     "source": "Flipkart",
+     "price": 165900,
+     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-silver-512-gb/p/itma57b8663dea65",
+     "title": "Apple iPhone 17 Pro Max (Silver, 512 GB)"
+    },
+    {
+     "key": [
+      "iPhone 17 Pro Max",
+      "512GB"
+     ],
+     "source": "Flipkart",
+     "price": 165900,
+     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-deep-blue-512-gb/p/itm275e00dd11259",
+     "title": "Apple iPhone 17 Pro Max (Deep Blue, 512 GB)"
+    },
+    {
+     "key": [
+      "iPhone 17 Pro Max",
+      "512GB"
+     ],
+     "source": "Flipkart",
+     "price": 165900,
+     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-cosmic-orange-512-gb/p/itm9610ba7d9c887",
+     "title": "Apple iPhone 17 Pro Max (Cosmic Orange, 512 GB)"
+    },
+    {
+     "key": [
+      "iPhone 17 Pro Max",
+      "1TB"
+     ],
+     "source": "Flipkart",
+     "price": 185900,
+     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-deep-blue-1-tb/p/itm769146f0d9528",
+     "title": "Apple iPhone 17 Pro Max (Deep Blue, 1 TB)"
+    },
+    {
+     "key": [
+      "iPhone 17 Pro Max",
+      "2TB"
+     ],
+     "source": "Flipkart",
+     "price": 225900,
+     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-silver-2-tb/p/itm82e0786c2a1d3",
+     "title": "Apple iPhone 17 Pro Max (Silver, 2 TB)"
+    },
+    {
+     "key": [
+      "iPhone 17 Pro Max",
+      "2TB"
+     ],
+     "source": "Flipkart",
+     "price": 225900,
+     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-cosmic-orange-2-tb/p/itm1d782d2c77263",
+     "title": "Apple iPhone 17 Pro Max (Cosmic Orange, 2 TB)"
     },
     {
      "key": [
@@ -954,16 +1014,6 @@
     },
     {
      "key": [
-      "iPhone 17 Pro Max",
-      "256GB"
-     ],
-     "source": "Flipkart",
-     "price": 145900,
-     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-deep-blue-256-gb/p/itmf29b1195d8621",
-     "title": "Apple iPhone 17 Pro Max (Deep Blue, 256 GB)"
-    },
-    {
-     "key": [
       "iPhone 18 Pro",
       "256GB"
      ],
@@ -971,116 +1021,6 @@
      "price": 164900,
      "url": "https://www.flipkart.com/apple-iphone-18-pro-glacier-256-gb/p/itm3874a83c12f72",
      "title": "Apple iPhone 18 Pro (Glacier, 256 GB)"
-    },
-    {
-     "key": [
-      "iPhone 17 Pro Max",
-      "512GB"
-     ],
-     "source": "Flipkart",
-     "price": 165900,
-     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-deep-blue-512-gb/p/itm275e00dd11259",
-     "title": "Apple iPhone 17 Pro Max (Deep Blue, 512 GB)"
-    },
-    {
-     "key": [
-      "iPhone 17 Pro Max",
-      "512GB"
-     ],
-     "source": "Flipkart",
-     "price": 165900,
-     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-silver-512-gb/p/itma57b8663dea65",
-     "title": "Apple iPhone 17 Pro Max (Silver, 512 GB)"
-    },
-    {
-     "key": [
-      "iPhone 17 Pro Max",
-      "256GB"
-     ],
-     "source": "Flipkart",
-     "price": 145900,
-     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-cosmic-orange-256-gb/p/itm81f3a173391c4",
-     "title": "Apple iPhone 17 Pro Max (Cosmic Orange, 256 GB)"
-    },
-    {
-     "key": [
-      "iPhone 18 Pro Max",
-      "256GB"
-     ],
-     "source": "Flipkart",
-     "price": 179900,
-     "url": "https://www.flipkart.com/apple-iphone-18-pro-max-silver-256-gb/p/itmead656790625b",
-     "title": "Apple iPhone 18 Pro max (Silver, 256 GB)"
-    },
-    {
-     "key": [
-      "iPhone 18 Pro Max",
-      "1TB"
-     ],
-     "source": "Flipkart",
-     "price": 254900,
-     "url": "https://www.flipkart.com/apple-iphone-18-pro-max-silver-1-tb/p/itm6bea24ddfab27",
-     "title": "Apple iPhone 18 Pro max (Silver, 1 TB)"
-    },
-    {
-     "key": [
-      "iPhone 18 Pro",
-      "512GB"
-     ],
-     "source": "Flipkart",
-     "price": 189900,
-     "url": "https://www.flipkart.com/apple-iphone-18-pro-burgundy-512-gb/p/itm45fade022ddea",
-     "title": "Apple iPhone 18 Pro (Burgundy, 512 GB)"
-    },
-    {
-     "key": [
-      "iPhone 18 Pro Max",
-      "512GB"
-     ],
-     "source": "Flipkart",
-     "price": 204900,
-     "url": "https://www.flipkart.com/apple-iphone-18-pro-max-silver-512-gb/p/itm487435cb563cd",
-     "title": "Apple iPhone 18 Pro max (Silver, 512 GB)"
-    },
-    {
-     "key": [
-      "iPhone 18 Pro",
-      "512GB"
-     ],
-     "source": "Flipkart",
-     "price": 189900,
-     "url": "https://www.flipkart.com/apple-iphone-18-pro-silver-512-gb/p/itm5f321763cbf7a",
-     "title": "Apple iPhone 18 Pro (Silver, 512 GB)"
-    },
-    {
-     "key": [
-      "iPhone 17 Pro Max",
-      "512GB"
-     ],
-     "source": "Flipkart",
-     "price": 165900,
-     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-cosmic-orange-512-gb/p/itm9610ba7d9c887",
-     "title": "Apple iPhone 17 Pro Max (Cosmic Orange, 512 GB)"
-    },
-    {
-     "key": [
-      "iPhone 18 Pro",
-      "256GB"
-     ],
-     "source": "Flipkart",
-     "price": 164900,
-     "url": "https://www.flipkart.com/apple-iphone-18-pro-burgundy-256-gb/p/itm2b2c10b01cc46",
-     "title": "Apple iPhone 18 Pro (Burgundy, 256 GB)"
-    },
-    {
-     "key": [
-      "iPhone 18 Pro Max",
-      "512GB"
-     ],
-     "source": "Flipkart",
-     "price": 204900,
-     "url": "https://www.flipkart.com/apple-iphone-18-pro-max-black-512-gb/p/itmb994d26438df8",
-     "title": "Apple iPhone 18 Pro max (Black, 512 GB)"
     },
     {
      "key": [
@@ -1109,8 +1049,8 @@
      ],
      "source": "Flipkart",
      "price": 89100,
-     "url": "https://www.flipkart.com/apple-iphone-17-sage-256-gb/p/itm410e85a5f1745",
-     "title": "Apple iPhone 17 (Sage, 256 GB)"
+     "url": "https://www.flipkart.com/apple-iphone-17-mist-blue-256-gb/p/itmfd8c16e287599",
+     "title": "Apple iPhone 17 (Mist Blue, 256 GB)"
     },
     {
      "key": [
@@ -1119,8 +1059,8 @@
      ],
      "source": "Flipkart",
      "price": 89100,
-     "url": "https://www.flipkart.com/apple-iphone-17-mist-blue-256-gb/p/itmfd8c16e287599",
-     "title": "Apple iPhone 17 (Mist Blue, 256 GB)"
+     "url": "https://www.flipkart.com/apple-iphone-17-sage-256-gb/p/itm410e85a5f1745",
+     "title": "Apple iPhone 17 (Sage, 256 GB)"
     },
     {
      "key": [
@@ -1194,13 +1134,23 @@
     },
     {
      "key": [
-      "iPhone 17e",
-      "256GB"
+      "iPhone 15",
+      "128GB"
+     ],
+     "source": "Flipkart",
+     "price": 69999,
+     "url": "https://www.flipkart.com/apple-iphone-15-blue-128-gb/p/itm387c20f1f5347",
+     "title": "Apple iPhone 15 (Blue, 128 GB)"
+    },
+    {
+     "key": [
+      "iPhone 16 Plus",
+      "128GB"
      ],
      "source": "Flipkart",
      "price": 79900,
-     "url": "https://www.flipkart.com/apple-iphone-17e-black-256-gb/p/itmc5e35ef75573c",
-     "title": "Apple iPhone 17e (Black, 256 GB)"
+     "url": "https://www.flipkart.com/apple-iphone-16-plus-ultramarine-128-gb/p/itm3a32a91957d41",
+     "title": "Apple iPhone 16 Plus (Ultramarine, 128 GB)"
     },
     {
      "key": [
@@ -1224,16 +1174,6 @@
     },
     {
      "key": [
-      "iPhone 15",
-      "128GB"
-     ],
-     "source": "Flipkart",
-     "price": 69999,
-     "url": "https://www.flipkart.com/apple-iphone-15-blue-128-gb/p/itm387c20f1f5347",
-     "title": "Apple iPhone 15 (Blue, 128 GB)"
-    },
-    {
-     "key": [
       "iPhone 16 Plus",
       "256GB"
      ],
@@ -1249,8 +1189,8 @@
      ],
      "source": "Flipkart",
      "price": 79900,
-     "url": "https://www.flipkart.com/apple-iphone-16-plus-ultramarine-128-gb/p/itm3a32a91957d41",
-     "title": "Apple iPhone 16 Plus (Ultramarine, 128 GB)"
+     "url": "https://www.flipkart.com/apple-iphone-16-plus-white-128-gb/p/itm0635ebbf8c665",
+     "title": "Apple iPhone 16 Plus (White, 128 GB)"
     },
     {
      "key": [
@@ -1265,36 +1205,6 @@
     {
      "key": [
       "iPhone 16 Plus",
-      "128GB"
-     ],
-     "source": "Flipkart",
-     "price": 79900,
-     "url": "https://www.flipkart.com/apple-iphone-16-plus-white-128-gb/p/itm0635ebbf8c665",
-     "title": "Apple iPhone 16 Plus (White, 128 GB)"
-    },
-    {
-     "key": [
-      "iPhone 17e",
-      "256GB"
-     ],
-     "source": "Flipkart",
-     "price": 79900,
-     "url": "https://www.flipkart.com/apple-iphone-17e-soft-pink-256-gb/p/itm35757475b7892",
-     "title": "Apple iPhone 17e (Soft Pink, 256 GB)"
-    },
-    {
-     "key": [
-      "iPhone 17 Pro",
-      "256GB"
-     ],
-     "source": "Flipkart",
-     "price": 130900,
-     "url": "https://www.flipkart.com/apple-iphone-17-pro-silver-256-gb/p/itm106f475c264c7",
-     "title": "Apple iPhone 17 Pro (Silver, 256 GB)"
-    },
-    {
-     "key": [
-      "iPhone 16 Plus",
       "256GB"
      ],
      "source": "Flipkart",
@@ -1304,23 +1214,53 @@
     },
     {
      "key": [
-      "iPhone 17e",
-      "256GB"
+      "iPhone 15 Plus",
+      "128GB"
      ],
      "source": "Flipkart",
-     "price": 79900,
-     "url": "https://www.flipkart.com/apple-iphone-17e-white-256-gb/p/itm6a37b98add2ed",
-     "title": "Apple iPhone 17e (White, 256 GB)"
+     "price": 69900,
+     "url": "https://www.flipkart.com/apple-iphone-15-plus-black-128-gb/p/itme3a53984760fb",
+     "title": "Apple iPhone 15 Plus (Black, 128 GB)"
     },
     {
      "key": [
-      "iPhone 17 Pro",
+      "iPhone 16 Plus",
+      "128GB"
+     ],
+     "source": "Flipkart",
+     "price": 79900,
+     "url": "https://www.flipkart.com/apple-iphone-16-plus-pink-128-gb/p/itm9761d2a9d8939",
+     "title": "Apple iPhone 16 Plus (Pink, 128 GB)"
+    },
+    {
+     "key": [
+      "iPhone 16 Plus",
       "256GB"
      ],
      "source": "Flipkart",
-     "price": 130900,
-     "url": "https://www.flipkart.com/apple-iphone-17-pro-deep-blue-256-gb/p/itm239d0b996d7f0",
-     "title": "Apple iPhone 17 Pro (Deep Blue, 256 GB)"
+     "price": 89900,
+     "url": "https://www.flipkart.com/apple-iphone-16-plus-pink-256-gb/p/itm2e8da1548666b",
+     "title": "Apple iPhone 16 Plus (Pink, 256 GB)"
+    },
+    {
+     "key": [
+      "iPhone 16 Pro Max",
+      "256GB"
+     ],
+     "source": "Flipkart",
+     "price": 134900,
+     "url": "https://www.flipkart.com/apple-iphone-16-pro-max-black-titanium-256-gb/p/itm7e75db4f27bd5",
+     "title": "Apple iPhone 16 Pro Max (Black Titanium, 256 GB)"
+    },
+    {
+     "key": [
+      "iPhone 15 Plus",
+      "128GB"
+     ],
+     "source": "Flipkart",
+     "price": 69900,
+     "url": "https://www.flipkart.com/apple-iphone-15-plus-pink-128-gb/p/itmecb6209a78172",
+     "title": "Apple iPhone 15 Plus (Pink, 128 GB)"
     },
     {
      "key": [
@@ -1399,8 +1339,8 @@
      ],
      "source": "Flipkart",
      "price": 79900,
-     "url": "https://www.flipkart.com/apple-iphone-16-plus-ultramarine-128-gb/p/itm3a32a91957d41",
-     "title": "Apple iPhone 16 Plus (Ultramarine, 128 GB)"
+     "url": "https://www.flipkart.com/apple-iphone-16-plus-white-128-gb/p/itm0635ebbf8c665",
+     "title": "Apple iPhone 16 Plus (White, 128 GB)"
     },
     {
      "key": [
@@ -1409,8 +1349,8 @@
      ],
      "source": "Flipkart",
      "price": 79900,
-     "url": "https://www.flipkart.com/apple-iphone-16-plus-white-128-gb/p/itm0635ebbf8c665",
-     "title": "Apple iPhone 16 Plus (White, 128 GB)"
+     "url": "https://www.flipkart.com/apple-iphone-16-plus-ultramarine-128-gb/p/itm3a32a91957d41",
+     "title": "Apple iPhone 16 Plus (Ultramarine, 128 GB)"
     },
     {
      "key": [
@@ -1539,8 +1479,8 @@
      ],
      "source": "Flipkart",
      "price": 114100,
-     "url": "https://www.flipkart.com/apple-iphone-17-black-512-gb/p/itm6cfb794057ae7",
-     "title": "Apple iPhone 17 (Black, 512 GB)"
+     "url": "https://www.flipkart.com/apple-iphone-17-lavender-512-gb/p/itm4129c66363e5b",
+     "title": "Apple iPhone 17 (Lavender, 512 GB)"
     },
     {
      "key": [
@@ -1549,8 +1489,8 @@
      ],
      "source": "Flipkart",
      "price": 114100,
-     "url": "https://www.flipkart.com/apple-iphone-17-lavender-512-gb/p/itm4129c66363e5b",
-     "title": "Apple iPhone 17 (Lavender, 512 GB)"
+     "url": "https://www.flipkart.com/apple-iphone-17-black-512-gb/p/itm6cfb794057ae7",
+     "title": "Apple iPhone 17 (Black, 512 GB)"
     },
     {
      "key": [
@@ -1579,8 +1519,8 @@
      ],
      "source": "Flipkart",
      "price": 130900,
-     "url": "https://www.flipkart.com/apple-iphone-17-pro-deep-blue-256-gb/p/itm239d0b996d7f0",
-     "title": "Apple iPhone 17 Pro (Deep Blue, 256 GB)"
+     "url": "https://www.flipkart.com/apple-iphone-17-pro-cosmic-orange-256-gb/p/itm76fe37ca9ea8c",
+     "title": "Apple iPhone 17 Pro (Cosmic Orange, 256 GB)"
     },
     {
      "key": [
@@ -1589,8 +1529,8 @@
      ],
      "source": "Flipkart",
      "price": 130900,
-     "url": "https://www.flipkart.com/apple-iphone-17-pro-cosmic-orange-256-gb/p/itm76fe37ca9ea8c",
-     "title": "Apple iPhone 17 Pro (Cosmic Orange, 256 GB)"
+     "url": "https://www.flipkart.com/apple-iphone-17-pro-deep-blue-256-gb/p/itm239d0b996d7f0",
+     "title": "Apple iPhone 17 Pro (Deep Blue, 256 GB)"
     },
     {
      "key": [
@@ -1679,8 +1619,8 @@
      ],
      "source": "Flipkart",
      "price": 79900,
-     "url": "https://www.flipkart.com/apple-iphone-16-plus-black-128-gb/p/itm1abbae671f9ef",
-     "title": "Apple iPhone 16 Plus (Black, 128 GB)"
+     "url": "https://www.flipkart.com/apple-iphone-16-plus-white-128-gb/p/itm0635ebbf8c665",
+     "title": "Apple iPhone 16 Plus (White, 128 GB)"
     },
     {
      "key": [
@@ -1689,8 +1629,8 @@
      ],
      "source": "Flipkart",
      "price": 79900,
-     "url": "https://www.flipkart.com/apple-iphone-16-plus-white-128-gb/p/itm0635ebbf8c665",
-     "title": "Apple iPhone 16 Plus (White, 128 GB)"
+     "url": "https://www.flipkart.com/apple-iphone-16-plus-black-128-gb/p/itm1abbae671f9ef",
+     "title": "Apple iPhone 16 Plus (Black, 128 GB)"
     },
     {
      "key": [
@@ -1775,6 +1715,16 @@
     {
      "key": [
       "iPhone 16 Plus",
+      "128GB"
+     ],
+     "source": "Flipkart",
+     "price": 79900,
+     "url": "https://www.flipkart.com/apple-iphone-16-plus-pink-128-gb/p/itm9761d2a9d8939",
+     "title": "Apple iPhone 16 Plus (Pink, 128 GB)"
+    },
+    {
+     "key": [
+      "iPhone 16 Plus",
       "256GB"
      ],
      "source": "Flipkart",
@@ -1791,16 +1741,6 @@
      "price": 89900,
      "url": "https://www.flipkart.com/apple-iphone-16-plus-pink-256-gb/p/itm2e8da1548666b",
      "title": "Apple iPhone 16 Plus (Pink, 256 GB)"
-    },
-    {
-     "key": [
-      "iPhone 16 Plus",
-      "128GB"
-     ],
-     "source": "Flipkart",
-     "price": 79900,
-     "url": "https://www.flipkart.com/apple-iphone-16-plus-pink-128-gb/p/itm9761d2a9d8939",
-     "title": "Apple iPhone 16 Plus (Pink, 128 GB)"
     }
    ]
   }
@@ -2095,12 +2035,12 @@
    "storage": "1TB",
    "best_price": 185900,
    "best_source": "Flipkart",
-   "best_url": "https://www.flipkart.com/apple-iphone-17-pro-max-cosmic-orange-1-tb/p/itm1f80bd9e45636",
+   "best_url": "https://www.flipkart.com/apple-iphone-17-pro-max-deep-blue-1-tb/p/itm769146f0d9528",
    "offers": [
     {
      "source": "Flipkart",
      "price": 185900,
-     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-cosmic-orange-1-tb/p/itm1f80bd9e45636"
+     "url": "https://www.flipkart.com/apple-iphone-17-pro-max-deep-blue-1-tb/p/itm769146f0d9528"
     }
    ]
   },
@@ -2174,6 +2114,20 @@
     }
    ]
   },
+  "iPhone 16 Plus 128GB": {
+   "model_type": "iPhone 16 Plus",
+   "storage": "128GB",
+   "best_price": 79900,
+   "best_source": "Flipkart",
+   "best_url": "https://www.flipkart.com/apple-iphone-16-plus-ultramarine-128-gb/p/itm3a32a91957d41",
+   "offers": [
+    {
+     "source": "Flipkart",
+     "price": 79900,
+     "url": "https://www.flipkart.com/apple-iphone-16-plus-ultramarine-128-gb/p/itm3a32a91957d41"
+    }
+   ]
+  },
   "iPhone 16 Plus 256GB": {
    "model_type": "iPhone 16 Plus",
    "storage": "256GB",
@@ -2199,20 +2153,6 @@
      "source": "Flipkart",
      "price": 69900,
      "url": "https://www.flipkart.com/apple-iphone-16e-black-256-gb/p/itm24bcdb43505bd"
-    }
-   ]
-  },
-  "iPhone 16 Plus 128GB": {
-   "model_type": "iPhone 16 Plus",
-   "storage": "128GB",
-   "best_price": 79900,
-   "best_source": "Flipkart",
-   "best_url": "https://www.flipkart.com/apple-iphone-16-plus-ultramarine-128-gb/p/itm3a32a91957d41",
-   "offers": [
-    {
-     "source": "Flipkart",
-     "price": 79900,
-     "url": "https://www.flipkart.com/apple-iphone-16-plus-ultramarine-128-gb/p/itm3a32a91957d41"
     }
    ]
   },
