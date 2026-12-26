@@ -22,6 +22,10 @@ Safeguards, each from a real failure mode seen on 2026-10-04:
   - iPhone Air and Duo are left out: Apple India's current Air (₹1,49,900)
     is a newer model than the first-generation Air retailers still sell
     (₹1,19,900), and the name alone can't tell them apart.
+  - Macs: Apple India's official price only, one page per configuration. The
+    page states the exact configuration and price together, so nothing is
+    inferred; a configuration is compared only when chip, screen, GPU, RAM,
+    storage and display glass all match.
   - A source that fails keeps its previous prices for one missed run at
     most, then they are dropped — sale prices must not linger after a sale.
 """
@@ -51,6 +55,11 @@ APPLE_INDIA_PAGES = [
     "https://www.apple.com/in/shop/buy-iphone/iphone-17e",
     "https://www.apple.com/in/shop/buy-iphone/iphone-16",
 ]
+APPLE_INDIA_MAC_PAGES = [
+    f"https://www.apple.com/in/shop/buy-mac/{line}"
+    for line in ("macbook-air", "macbook-pro", "macbook-neo", "mac-mini", "imac", "mac-studio")
+]
+MAC_SOURCE = "Apple India (Mac)"
 SEARCH_QUERIES = [
     "iphone 18 pro max", "iphone 18 pro", "iphone 17 pro max", "iphone 17 pro",
     "iphone 17", "iphone 17e", "iphone 16 plus", "iphone 16", "iphone 16e",
@@ -110,6 +119,53 @@ def parse_apple_india(html, page_url, parser=None):
             offers[key] = {"source": "Apple India", "price": int(float(price)),
                            "url": page_url, "title": name}
     return offers
+
+
+def mac_key(name):
+    """"MacBook Air, 13″, M5 Chip, 10-core CPU, 8-core GPU, Silver, 16GB
+    memory, 512GB storage" -> "MacBook Air|M5|13|8|16|512GB|standard".
+    lib/prices.js builds the same key for the Vietnamese listings. None when
+    any part is missing: a partial match would compare different machines."""
+    name = name.replace("\xa0", " ")
+    model = name.split(",")[0].strip()
+    if model == "MacBook Neo":
+        # One chip, screen and memory size; Apple only states the storage.
+        storage = re.search(r"\b(\d+(?:GB|TB))\b", name)
+        return f"MacBook Neo|{storage.group(1)}" if storage else None
+    chip = re.search(r"\b(M\d+(?: (?:Pro|Max|Ultra))?) Chip", name)
+    gpu = re.search(r"(\d+)-core GPU", name)
+    ram = re.search(r"(\d+)GB memory", name)
+    storage = re.search(r"(\d+(?:GB|TB)) storage", name)
+    screen = re.search(r"\b(\d+)[\"″”]", name)
+    if not (chip and gpu and ram and storage) or not (screen or model in ("Mac mini", "Mac Studio")):
+        return None
+    glass = "nano" if re.search(r"nano-texture", name, re.IGNORECASE) else "standard"
+    return "|".join([model, chip.group(1), screen.group(1) if screen else "",
+                     gpu.group(1), ram.group(1), storage.group(1), glass])
+
+
+def parse_apple_mac_links(html):
+    """Pure: {key: url}, one page per configuration (colours share a price)."""
+    links = {}
+    for item in BeautifulSoup(html, "html.parser").select("div.item > a[href]"):
+        details = item.select_one(".details")
+        key = mac_key(details.get_text(" ", strip=True)) if details else None
+        if key:
+            links.setdefault(key, item["href"].strip())
+    return links
+
+
+def parse_apple_mac_product(html):
+    """Pure: (key, price) from a configuration page's structured data."""
+    for script in BeautifulSoup(html, "html.parser").select('script[type="application/ld+json"]'):
+        data = json.loads(script.string or "{}")
+        if data.get("@type") != "Product":
+            continue
+        offer = data["offers"][0]
+        key = mac_key(data["name"])
+        if key and offer.get("priceCurrency") == "INR" and offer.get("price"):
+            return key, int(offer["price"])
+    return None
 
 
 def parse_flipkart(html, parser=None):
@@ -219,6 +275,30 @@ class IndiaPriceUpdater:
             time.sleep(self.delay_seconds)
         return offers
 
+    def fetch_macs(self):
+        links, offers, failures = {}, [], []
+        for url in APPLE_INDIA_MAC_PAGES:
+            try:
+                for key, link in parse_apple_mac_links(self._get(url)).items():
+                    links.setdefault(key, link)
+            except requests.RequestException as e:
+                failures.append(f"{url}: {e}")
+            time.sleep(self.delay_seconds)
+        for expected, url in links.items():
+            try:
+                found = parse_apple_mac_product(self._get(url))
+                # The page must be the configuration the link promised.
+                if found and found[0] == expected:
+                    offers.append({"key": expected, "price": found[1], "url": url})
+                else:
+                    failures.append(f"{url}: unexpected content")
+            except (requests.RequestException, ValueError, KeyError, IndexError) as e:
+                failures.append(f"{url}: {e}")
+            time.sleep(self.delay_seconds)
+        if failures:
+            logger.warning(f"India: {MAC_SOURCE} {len(failures)} page(s) failed: {failures}")
+        return offers
+
     def fetch_retailer(self, source):
         parse = parse_flipkart if source == "Flipkart" else parse_reliance
         offers, failures = [], []
@@ -275,8 +355,10 @@ class IndiaPriceUpdater:
         for retailer in RETAILER_SEARCH:
             record(retailer, lambda r=retailer: [{**o, "key": list(o["key"])} for o in self.fetch_retailer(r)])
 
+        record(MAC_SOURCE, self.fetch_macs)
+
         apple = {tuple(o["key"]): o for o in sources.get("Apple India", {}).get("offers", [])}
-        products = best_prices({n: s["offers"] for n, s in sources.items()}, apple)
+        products = best_prices({n: s["offers"] for n, s in sources.items() if n != MAC_SOURCE}, apple)
         payload = {
             "timestamp": now.isoformat(),
             "currency": "INR",

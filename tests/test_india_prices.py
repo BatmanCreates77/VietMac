@@ -17,7 +17,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "macbook_scraper"))
 
 import india_prices
 from india_prices import (
-    IndiaPriceUpdater, best_prices, parse_apple_india, parse_flipkart,
+    MAC_SOURCE, IndiaPriceUpdater, best_prices, mac_key, parse_apple_india,
+    parse_apple_mac_links, parse_apple_mac_product, parse_flipkart,
     parse_reliance, plausible,
 )
 
@@ -190,3 +191,64 @@ def test_one_failed_search_does_not_lose_the_retailer(tmp_path):
     with patch.object(updater, "_get", side_effect=fake_get):
         offers = updater.fetch_retailer("Flipkart")
     assert offers and offers[0]["price"] == 164900
+
+
+# --- Macs (Apple India only) -----------------------------------------------
+
+@pytest.mark.parametrize("name, key", [
+    # Real names, 2026-12-26, including Apple's assorted inch marks.
+    ('MacBook Air, 13″, M5 Chip, 10-core\xa0CPU, 8-core\xa0GPU, Silver, 16GB memory, 512GB storage',
+     "MacBook Air|M5|13|8|16|512GB|standard"),
+    ('MacBook Pro, 14", M6 Chip, 12-core CPU, 12-core GPU, Space Black, Nano-texture display, 16GB memory, 1TB storage',
+     "MacBook Pro|M6|14|12|16|1TB|nano"),
+    ('iMac, 24”, M6 Chip, 10-core CPU, 10-core GPU, Blue, Stand, 16GB memory, 256GB storage',
+     "iMac|M6|24|10|16|256GB|standard"),
+    ('Mac mini, M5 Pro Chip, 15-core CPU, 16-core GPU, 24GB memory, 512GB storage',
+     "Mac mini|M5 Pro||16|24|512GB|standard"),
+    ('MacBook Neo, Blush, 256GB', "MacBook Neo|256GB"),
+    # A missing part must never become a partial match.
+    ('MacBook Air, M5 Chip, 10-core GPU, 16GB memory, 512GB storage', None),
+    ('MacBook Air, 13″, M5 Chip, 10-core GPU, 512GB storage', None),
+])
+def test_mac_key(name, key):
+    assert mac_key(name) == key
+
+
+AIR = 'MacBook Air, 13″, M5 Chip, 10-core CPU, 8-core GPU, {}, 16GB memory, 512GB storage'
+
+
+def mac_page(name, price, currency="INR"):
+    data = {"@type": "Product", "name": name, "offers": [{"priceCurrency": currency, "price": price}]}
+    return f'<script type="application/ld+json">{json.dumps(data)}</script>'
+
+
+def test_mac_links_keep_one_page_per_configuration():
+    html = "".join(f'<div class="item"> <a href=" https://a/{c} "><div class="details">{AIR.format(c)}</div></a></div>'
+                   for c in ("Silver", "Midnight"))
+    assert parse_apple_mac_links(html) == {"MacBook Air|M5|13|8|16|512GB|standard": "https://a/Silver"}
+
+
+def test_mac_price_comes_from_structured_data_in_rupees_only():
+    assert parse_apple_mac_product(mac_page(AIR.format("Silver"), 149900.0)) == (
+        "MacBook Air|M5|13|8|16|512GB|standard", 149900)
+    assert parse_apple_mac_product(mac_page(AIR.format("Silver"), 1099.0, "USD")) is None
+    assert parse_apple_mac_product("<html>blocked</html>") is None
+
+
+def test_mac_page_for_another_configuration_is_rejected():
+    link = f'<div class="item"><a href="https://a/x"><div class="details">{AIR.format("Silver")}</div></a></div>'
+    other = mac_page(AIR.format("Silver").replace("512GB", "1TB"), 185900.0)
+    updater = IndiaPriceUpdater("/tmp", delay_seconds=0)
+    with patch.object(updater, "_get", side_effect=lambda url: other if url == "https://a/x" else link):
+        assert updater.fetch_macs() == []
+
+
+def test_mac_prices_stay_out_of_the_iphone_list(tmp_path):
+    updater = IndiaPriceUpdater(tmp_path, delay_seconds=0)
+    offer = {"key": "MacBook Neo|256GB", "price": 79900, "url": "https://a/neo"}
+    with patch.object(updater, "fetch_apple", return_value={}), \
+         patch.object(updater, "fetch_retailer", return_value=[]), \
+         patch.object(updater, "fetch_macs", return_value=[offer]):
+        payload = updater.run()
+    assert payload["products"] == {}
+    assert payload["sources"][MAC_SOURCE]["offers"] == [offer]

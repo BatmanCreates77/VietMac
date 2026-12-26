@@ -181,11 +181,9 @@ function MacBookPricesTable({
   initialFilters,
 }) {
   const filters = FILTERS[productLine] || FILTERS.mac;
-  // India comparison: iPhones only (india_prices.py covers iPhones), and
-  // only in rupees, the currency the Indian prices are in.
+  // India comparison: only in rupees, the currency the Indian prices are in.
   // Hidden entirely when no India data has been published yet.
   const showIndia =
-    productLine === "iphone" &&
     currency === "INR" &&
     data.some((item) => item.india);
   // { field: selected value }; a missing field means "All". Reset by the
@@ -659,7 +657,7 @@ function MacBookPricesTable({
                   {showIndia && item.india && (
                     <div className="bg-gray-50 rounded-lg p-3 col-span-2">
                       <div className="text-gray-500 text-xs font-medium mb-1">
-                        vs best price in India
+                        vs price in India
                       </div>
                       <IndiaComparison item={item} />
                     </div>
