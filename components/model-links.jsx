@@ -3,7 +3,8 @@ import { MODEL_PAGES } from "@/lib/model-pages";
 
 // A quiet row of text links; the only thing the model pages add to the home
 // page.
-export function ModelLinks({ title, except }) {
+// `fromPrices` ({ slug: rupees }) adds each model's lowest price.
+export function ModelLinks({ title, except, fromPrices = {} }) {
   return (
     <nav aria-label={title} className="mt-8 text-sm">
       <h2 className="mb-1 font-semibold text-gray-900">{title}</h2>
@@ -16,6 +17,12 @@ export function ModelLinks({ title, except }) {
             >
               {page.name}
             </Link>
+            {fromPrices[page.slug] && (
+              <span className="text-gray-600">
+                {" "}
+                from ₹{fromPrices[page.slug].toLocaleString("en-US")}
+              </span>
+            )}
           </li>
         ))}
       </ul>
