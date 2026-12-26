@@ -68,12 +68,7 @@ function summary(page, rows) {
     saving >= 0
       ? `${rupees(saving)} more than in Vietnam`
       : `${rupees(-saving)} less than in Vietnam`;
-  // Macs are compared with Apple's own price only (india_prices.py).
-  const indian =
-    page.productLine === "mac"
-      ? `Apple India sells it for ${rupees(row.india.price)}`
-      : `The best price we found in India is ${rupees(row.india.price)} at ${row.india.source}`;
-  return `${start} ${indian}, ${result}.`;
+  return `${start} Apple India sells it for ${rupees(row.india.price)}, ${result}.`;
 }
 
 export async function generateMetadata({ params }) {
@@ -117,13 +112,7 @@ function ConfigurationRow({ row, showIndia }) {
           </span>
         </Figure>
         {showIndia && (
-          <Figure
-            label={
-              best.productLine === "mac"
-                ? "Price in India"
-                : "Best price in India"
-            }
-          >
+          <Figure label="Price in India">
             {india ? (
               <a
                 href={india.url}
@@ -262,10 +251,10 @@ export default async function ModelPage({ params }) {
               Indian cards often add about 4.13% when used abroad. These prices
               leave that out.
             </p>
-            {showIndia && page.productLine === "mac" && (
+            {showIndia && (
               <p>
-                Indian prices are Apple&apos;s official ones for the same
-                configuration. Indian shops may charge less.
+                Indian prices are Apple&apos;s official ones for the same model.
+                Indian shops may charge less.
               </p>
             )}
             <p>

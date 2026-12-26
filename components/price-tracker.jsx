@@ -325,12 +325,8 @@ export default function PriceTracker({ children }) {
               </li>
               <li>
                 <strong>vs India (in ₹):</strong> compares the estimated price
-                with the price in India. iPhones use the lowest price we found
-                at Apple India, Flipkart or Reliance Digital, ignoring sold-out
-                and "coming soon" offers. Macs use Apple India's official
-                price for the same configuration; Indian shops may charge
-                less. Indian prices change often, so check
-                the date shown and confirm before you fly.
+                with Apple India's official price for the same model. Indian
+                shops may charge less, so check before you fly.
               </li>
               <li>
                 <strong>Bargaining:</strong> prices shown are from online
