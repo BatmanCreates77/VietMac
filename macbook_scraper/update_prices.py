@@ -25,6 +25,11 @@ SCRAPERS = {
     'fptshop': ('scrapers.fptshop_scraper', 'FPTShopScraper'),
     'fptshop-iphone': ('scrapers.fptshop_scraper', 'FPTShopIphoneScraper'),
 }
+# Not scraped unless named with --sources, and not reported by the price alert.
+# ShopDunk refused every visit on 2026-12-23 (HTTP 403), including from a normal
+# Chrome window. Remove it from here once ShopDunk has agreed to be read.
+PAUSED_SOURCES = {'shopdunk', 'shopdunk-iphone'}
+ACTIVE_SOURCES = [source for source in SCRAPERS if source not in PAUSED_SOURCES]
 # TopZone is not scraped: its site is unreachable from the scraper's network.
 
 # Indian prices are refreshed together with this source, i.e. by full runs on
@@ -400,7 +405,7 @@ class PriceUpdater:
         previous = self._load_previous() or {}
         summary = previous.get('summary', {}).get('by_shop', {})
         due = []
-        for source in SCRAPERS:
+        for source in ACTIVE_SOURCES:
             last = summary.get(source, {}).get('attempted_at') or (
                 previous.get('timestamp') if source in summary else None
             )
@@ -413,11 +418,11 @@ class PriceUpdater:
         return due
 
     def run(self, sources=None):
-        """Scrape `sources` (default: all) and update prices"""
+        """Scrape `sources` (default: all but the paused) and update prices"""
         print("\n🚀 Starting automated price update...")
         print(f"Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
-        self.attempted = list(sources or SCRAPERS)
+        self.attempted = list(sources or ACTIVE_SOURCES)
         for source in self.attempted:
             self.run_scraper(source)
 
@@ -467,7 +472,7 @@ def main():
     args = parser.parse_args()
 
     if args.list_due is not None:
-        due = [s for s in PriceUpdater().due_sources(args.list_due) if s in (args.sources or SCRAPERS)]
+        due = [s for s in PriceUpdater().due_sources(args.list_due) if s in (args.sources or ACTIVE_SOURCES)]
         print(','.join(due) or 'none')
         return
 

@@ -144,6 +144,7 @@ Need help? Check `macbook_scraper/AUTO_UPDATE_GUIDE.md` 📖
 | CellphoneS | GitHub (`.github/workflows/price-update.yml`) | Plain HTTP, every other day. The Mac takes over if this stops. |
 | ShopDunk, FPT Shop | The Mac (`macbook_scraper/auto-update-prices.sh`) | Need a real browser. A Chrome window opens for about a minute during a run. |
 
+- **ShopDunk is paused** since 2026-12-26: it refuses our visits. See `PAUSED_SOURCES` in `macbook_scraper/update_prices.py`.
 - The site hides prices older than 7 days and names the shops it hid.
 - If a shop misses two updates in a row, a GitHub issue titled "Price alert" is opened and assigned to the repo owner. It closes itself when prices are fresh again.
 - To update CellphoneS now: GitHub → Actions → Price update → Run workflow.

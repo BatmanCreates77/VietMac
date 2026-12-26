@@ -16,6 +16,8 @@ import { toast } from "sonner";
 import MacBookPricesTable from "@/components/ui/macbook-prices-table";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { refundShareOfPrice, vatPercentOn } from "@/lib/vat-refund";
+import { ModelLinks } from "@/components/model-links";
+import { SHOP_NAMES } from "@/lib/site";
 import { SparklesCore } from "@/components/ui/sparkles";
 import { Squares } from "@/components/ui/squares-background";
 
@@ -23,13 +25,6 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
 });
-
-const SHOP_NAMES = {
-  fptshop: "FPTShop",
-  shopdunk: "ShopDunk",
-  topzone: "TopZone",
-  cellphones: "CellphoneS",
-};
 
 const PRODUCT_TABS = [
   { value: "mac", label: "Mac", icon: Laptop, headline: "a mac" },
@@ -46,18 +41,30 @@ export default function MacBookTracker() {
   const [currency, setCurrency] = useState("INR");
   const [productLine, setProductLine] = useState("mac");
 
+  // Filters a model page's "full list" link asks for (?model=...&chip=...).
+  const [linkedFilters, setLinkedFilters] = useState(null);
+
   // The tab lives in the URL (?tab=iphone) so it can be shared/bookmarked.
   // Read on mount rather than via useSearchParams, which would need a
   // Suspense boundary on this statically rendered page.
   useEffect(() => {
-    const tab = new URLSearchParams(window.location.search).get("tab");
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get("tab");
     if (PRODUCT_TABS.some((t) => t.value === tab)) setProductLine(tab);
+    const model = params.get("model");
+    const chip = params.get("chip");
+    if (model) {
+      setLinkedFilters({ modelType: model, ...(chip && { category: chip }) });
+    }
   }, []);
 
   const selectProductLine = (tab) => {
     analytics.capture("product_tab_selected", { product_line: tab });
     setProductLine(tab);
+    setLinkedFilters(null);
     const url = new URL(window.location.href);
+    url.searchParams.delete("model");
+    url.searchParams.delete("chip");
     if (tab === "mac") url.searchParams.delete("tab");
     else url.searchParams.set("tab", tab);
     window.history.replaceState(null, "", url);
@@ -268,13 +275,14 @@ export default function MacBookTracker() {
                 </p>
               )}
               <MacBookPricesTable
-                key={productLine}
+                key={`${productLine}-${linkedFilters?.modelType ?? ""}`}
                 productLine={productLine}
                 data={allPrices.filter(
                   (item) => (item.productLine || "mac") === productLine,
                 )}
                 currency={currency}
                 analytics={analytics}
+                initialFilters={linkedFilters}
               />
             </>
           )}
@@ -338,6 +346,8 @@ export default function MacBookTracker() {
               84/2026/TT-BTC; 8% VAT rate: Decree 174/2025/ND-CP.
             </p>
           </div>
+
+          <ModelLinks title="Popular models" />
         </div>
       </div>
     </div>

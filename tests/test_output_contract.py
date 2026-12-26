@@ -20,7 +20,7 @@ sys.path.insert(0, str(REPO_ROOT / "macbook_scraper"))
 
 from update_prices import (
     PriceUpdater, ValidationFailure, MIN_PRODUCTS_PER_SHOP, MAX_DROP_RATIO,
-    SCRAPERS, STALE_THRESHOLD_HOURS,
+    ACTIVE_SOURCES, PAUSED_SOURCES, SCRAPERS, STALE_THRESHOLD_HOURS,
 )
 
 
@@ -391,16 +391,27 @@ def test_due_sources_counts_from_the_last_try_of_each_shop(tmp_path):
     (tmp_path / "latest_products.json").write_text(json.dumps({
         'timestamp': hours_ago(1), 'products': [], 'summary': {'by_shop': {
             'cellphones': {'attempted_at': hours_ago(20)},
-            # Old prices, but tried 10h ago: a shop refusing us isn't hammered.
-            'shopdunk': {'scraped_at': hours_ago(700), 'attempted_at': hours_ago(10)},
+            # Old prices, but tried 10h ago: a failing shop isn't hammered.
+            'cellphones-iphone': {'scraped_at': hours_ago(700), 'attempted_at': hours_ago(10)},
             'fptshop': {'attempted_at': hours_ago(50)},
             # Written before attempted_at existed: the file's own time counts.
             'fptshop-iphone': {'scraped_at': hours_ago(700)},
-            'cellphones-iphone': {'attempted_at': hours_ago(1)},
+            # Paused: never due, however old.
+            'shopdunk': {'attempted_at': hours_ago(700)},
         }},
     }))
-    assert PriceUpdater(output_dir=tmp_path).due_sources(44, now) == ['shopdunk-iphone', 'fptshop']
+    assert PriceUpdater(output_dir=tmp_path).due_sources(44, now) == ['fptshop']
 
 
 def test_everything_is_due_without_a_previous_file(tmp_path):
-    assert PriceUpdater(output_dir=tmp_path).due_sources(44) == list(SCRAPERS)
+    assert PriceUpdater(output_dir=tmp_path).due_sources(44) == ACTIVE_SOURCES
+
+
+def test_paused_shops_are_left_out_of_a_normal_run(tmp_path, monkeypatch):
+    ran = []
+    updater = PriceUpdater(output_dir=tmp_path)
+    monkeypatch.setattr(updater, 'run_scraper', ran.append)
+    monkeypatch.setattr(updater, 'update_india_prices', lambda: None)
+    updater.run()
+    assert ran == ACTIVE_SOURCES
+    assert PAUSED_SOURCES < set(SCRAPERS) and not PAUSED_SOURCES & set(ran)

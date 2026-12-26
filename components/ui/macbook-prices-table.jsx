@@ -178,6 +178,7 @@ function MacBookPricesTable({
   currency,
   analytics,
   productLine = "mac",
+  initialFilters,
 }) {
   const filters = FILTERS[productLine] || FILTERS.mac;
   // India comparison: iPhones only (india_prices.py covers iPhones), and
@@ -189,7 +190,7 @@ function MacBookPricesTable({
     data.some((item) => item.india);
   // { field: selected value }; a missing field means "All". Reset by the
   // parent remounting this table (key) when the product tab changes.
-  const [selected, setSelected] = useState({});
+  const [selected, setSelected] = useState(initialFilters || {});
   const valueOf = (field) => selected[field] || "All";
 
   const selectFilter = (filter, value) => {
