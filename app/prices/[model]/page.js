@@ -68,7 +68,7 @@ function summary(page, rows) {
     saving >= 0
       ? `${rupees(saving)} more than in Vietnam`
       : `${rupees(-saving)} less than in Vietnam`;
-  return `${start} The best price we found in India is ${rupees(row.india.price)} at ${row.india.source}, ${result}.`;
+  return `${start} Apple India sells it for ${rupees(row.india.price)}, ${result}.`;
 }
 
 export async function generateMetadata({ params }) {
@@ -78,7 +78,8 @@ export async function generateMetadata({ params }) {
     ? summary(page, rows)
     : `Current ${page.name} prices at Vietnam's Apple resellers.`;
   return {
-    title: `${heading} | VietMac`,
+    // Searchers ask for "price in Vietnam in Indian rupees" and "vs India".
+    title: `${heading} (Indian Rupees)`,
     description,
     alternates: { canonical: url },
     openGraph: { title: heading, description, url, siteName: "VietMac" },
@@ -111,7 +112,7 @@ function ConfigurationRow({ row, showIndia }) {
           </span>
         </Figure>
         {showIndia && (
-          <Figure label="Best price in India">
+          <Figure label="Price in India">
             {india ? (
               <a
                 href={india.url}
@@ -250,6 +251,12 @@ export default async function ModelPage({ params }) {
               Indian cards often add about 4.13% when used abroad. These prices
               leave that out.
             </p>
+            {showIndia && (
+              <p>
+                Indian prices are Apple&apos;s official ones for the same model.
+                Indian shops may charge less.
+              </p>
+            )}
             <p>
               Prices change often, so confirm the price and stock with the shop.
               {checked && ` Prices were last checked ${day(checked)} or later.`}
