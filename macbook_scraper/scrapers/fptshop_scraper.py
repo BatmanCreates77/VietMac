@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """
-FPT Shop Scraper - SeleniumBase pure CDP mode
-Gets past FPTShop's Cloudflare managed challenge by driving a real Chrome
+FPT Shop Scraper - Firecrawl in the cloud, SeleniumBase on the Mac
+
+With FIRECRAWL_API_KEY set (the cloud job) pages are read through Firecrawl,
+in its basic mode only: never the stronger proxies it can use when a site
+refuses a visit. If FPT Shop refuses, the run fails and the Mac takes over.
+
+Without the key (the Mac), SeleniumBase pure CDP mode gets past FPTShop's Cloudflare managed challenge by driving a real Chrome
 directly over the DevTools protocol.
 
 Pure CDP mode rather than UC mode: on Apple Silicon, SeleniumBase's UC mode
@@ -11,14 +16,21 @@ scheduled run failed outright when Rosetta was unavailable after a macOS
 upgrade. CDP mode uses no chromedriver at all, so it runs natively.
 """
 
-from seleniumbase import sb_cdp
 from bs4 import BeautifulSoup
 import json
+import os
 import re
 import time
 import logging
 import sys
 from pathlib import Path
+
+import requests
+
+try:
+    from seleniumbase import sb_cdp
+except ImportError:  # not installed for the cloud job
+    sb_cdp = None
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from scrapers.base_scraper import BaseScraper
@@ -26,6 +38,7 @@ from scrapers.base_scraper import BaseScraper
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+FIRECRAWL_URL = 'https://api.firecrawl.dev/v2/scrape'
 CHALLENGE_MARKER = 'Just a moment'
 # The product card class parse_products() selects on. Waiting for it — not
 # just for the challenge to clear — matters: the page can be past the
@@ -91,6 +104,47 @@ class FPTShopScraper(BaseScraper):
             self._browser = None
 
     def fetch_html(self, url, retry=3, ready_marker=PRODUCT_READY_MARKER):
+        api_key = os.environ.get('FIRECRAWL_API_KEY')
+        if api_key:
+            return self._fetch_with_firecrawl(url, api_key, ready_marker)
+        return self._fetch_with_browser(url, retry, ready_marker)
+
+    def _fetch_with_firecrawl(self, url, api_key, ready_marker, retry=2):
+        """One credit per page. Only trouble on the way is retried: a refusal
+        by the shop, or running out of credits, is final for this run."""
+        for attempt in range(retry):
+            try:
+                logger.info(f"  Firecrawl: {url} (attempt {attempt + 1}/{retry})")
+                response = requests.post(
+                    FIRECRAWL_URL,
+                    headers={'Authorization': f'Bearer {api_key}'},
+                    # maxAge 0: never a cached page, prices must be current.
+                    json={'url': url, 'formats': ['rawHtml'], 'proxy': 'basic', 'maxAge': 0},
+                    timeout=90,
+                )
+                if response.status_code in (401, 402):
+                    logger.error(f"  Firecrawl refused the request (HTTP {response.status_code}): key or credits")
+                    return None
+                response.raise_for_status()
+                data = response.json().get('data') or {}
+                status = (data.get('metadata') or {}).get('statusCode')
+                if status in (401, 403, 429):
+                    logger.error(f"  Blocked by the shop (HTTP {status}): {url}")
+                    return None
+                html = data.get('rawHtml') or ''
+                if ready_marker in html:
+                    return html
+                logger.error(f"  Page without {ready_marker!r} (HTTP {status}): {url}")
+            except (requests.RequestException, ValueError) as e:
+                logger.error(f"  Error fetching {url}: {e}")
+            if attempt < retry - 1:
+                time.sleep(10)
+        return None
+
+    def _fetch_with_browser(self, url, retry, ready_marker):
+        if sb_cdp is None:
+            logger.error("  No FIRECRAWL_API_KEY and no SeleniumBase: cannot read FPT Shop")
+            return None
         for attempt in range(retry):
             try:
                 if self._browser is None:
@@ -232,7 +286,8 @@ class FPTShopScraper(BaseScraper):
         return products
 
     def page_delay_seconds(self):
-        return 10
+        # Firecrawl allows 10 requests a minute on the free plan.
+        return 7 if os.environ.get('FIRECRAWL_API_KEY') else 10
 
     def failure_message(self):
         return 'Cloudflare block or timeout'
@@ -279,7 +334,8 @@ class FPTShopIphoneScraper(FPTShopScraper):
         if not variants:
             logger.warning(f"  No storage variants for {model['model']}; keeping the listing price")
             return [model]
-        time.sleep(self.VARIANT_PAGE_DELAY_SECONDS)
+        time.sleep(self.page_delay_seconds() if os.environ.get('FIRECRAWL_API_KEY')
+                   else self.VARIANT_PAGE_DELAY_SECONDS)
         return variants
 
     def parse_variants(self, html):

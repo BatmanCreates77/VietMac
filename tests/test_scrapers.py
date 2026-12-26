@@ -361,3 +361,34 @@ def test_fptshop_variants_ignore_non_retail_skus():
         _sku("128GB", "Black", 12000000, 5, kind="Combo"),
     ])
     assert [p['price_vnd'] for p in FPTShopIphoneScraper().parse_variants(html)] == [17990000]
+
+
+def firecrawl_answer(html="", target_status=200, status=200):
+    response = MagicMock(status_code=status)
+    response.json.return_value = {'data': {'rawHtml': html, 'metadata': {'statusCode': target_status}}}
+    return response
+
+
+@pytest.fixture
+def firecrawl_key(monkeypatch):
+    monkeypatch.setenv('FIRECRAWL_API_KEY', 'test-key')
+
+
+def test_fptshop_uses_firecrawl_basic_mode_when_it_has_a_key(no_sleep, firecrawl_key):
+    with patch("scrapers.fptshop_scraper.requests.post", return_value=firecrawl_answer(FPT_READY_HTML)) as post, \
+         patch("scrapers.fptshop_scraper.sb_cdp.Chrome") as chrome:
+        assert FPTShopScraper().fetch_html("https://fptshop.com.vn/x") == FPT_READY_HTML
+    chrome.assert_not_called()
+    sent = post.call_args.kwargs['json']
+    assert sent['proxy'] == 'basic', "a refusal must not be retried through stronger proxies"
+    assert sent['maxAge'] == 0
+
+
+@pytest.mark.parametrize("answer", [
+    firecrawl_answer(target_status=403),  # the shop refuses
+    firecrawl_answer(status=402),         # out of credits
+])
+def test_fptshop_firecrawl_refusals_are_final(answer, no_sleep, firecrawl_key):
+    with patch("scrapers.fptshop_scraper.requests.post", return_value=answer) as post:
+        assert FPTShopScraper().fetch_html("https://fptshop.com.vn/x") is None
+    assert post.call_count == 1

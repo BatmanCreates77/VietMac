@@ -37,6 +37,10 @@ ACTIVE_SOURCES = [source for source in SCRAPERS if source not in PAUSED_SOURCES]
 INDIA_RUNS_WITH = 'fptshop'
 
 
+def in_cloud():
+    return os.environ.get('GITHUB_ACTIONS') == 'true'
+
+
 # Absolute per-shop floors, set from fresh live scrape runs on 2026-09-12,
 # with headroom for normal listing fluctuation. Derived from those fresh
 # runs, NOT from the previously-committed latest_products.json — that file
@@ -315,7 +319,10 @@ class PriceUpdater:
                 'count': len(carried), 'success': False,
                 'status': 'carried_forward' if carried else 'missing',
                 'scraped_at': previous_scraped_at if carried else None,
-                'attempted_at': run_timestamp,
+                # A failed cloud try doesn't count, so that the shop stays
+                # due and the Mac has a go at its next wake-up.
+                'attempted_at': (previous_info.get('attempted_at') or previous_timestamp)
+                                if in_cloud() else run_timestamp,
                 'error': reason,
             }
 

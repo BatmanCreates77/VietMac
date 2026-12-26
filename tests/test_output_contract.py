@@ -415,3 +415,14 @@ def test_paused_shops_are_left_out_of_a_normal_run(tmp_path, monkeypatch):
     updater.run()
     assert ran == ACTIVE_SOURCES
     assert PAUSED_SOURCES < set(SCRAPERS) and not PAUSED_SOURCES & set(ran)
+
+
+@pytest.mark.parametrize("in_cloud, counts_as_tried", [("true", False), ("", True)])
+def test_a_failed_cloud_try_leaves_the_shop_due_for_the_mac(tmp_path, monkeypatch, in_cloud, counts_as_tried):
+    monkeypatch.setenv('GITHUB_ACTIONS', in_cloud)
+    seed_previous(tmp_path, {'cellphones': 20, 'fptshop': 30},
+                  timestamp=(datetime.now() - timedelta(hours=50)).isoformat())
+    updater = make_updater_with_results(tmp_path, {'cellphones': 20})
+    updater.results['summary']['by_shop']['fptshop'] = {'count': 0, 'success': False, 'error': 'refused'}
+    updater.save_results()
+    assert ('fptshop' not in PriceUpdater(output_dir=tmp_path).due_sources(44)) is counts_as_tried

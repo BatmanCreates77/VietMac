@@ -1,6 +1,7 @@
-# Updates CellphoneS prices without the Mac, then checks every shop's prices
-# are recent. ShopDunk and FPT Shop need a real browser and stay on the Mac
-# (macbook_scraper/auto-update-prices.sh).
+# Updates prices without the Mac, then checks every shop's prices are recent.
+# CellphoneS is read directly, FPT Shop through Firecrawl (about 19 of the free
+# plan's 1,000 monthly credits per run). The Mac takes over a shop that fails
+# here (macbook_scraper/auto-update-prices.sh).
 name: Price update
 
 on:
@@ -15,6 +16,8 @@ on:
       - ".github/workflows/price-update.yml"
       - "macbook_scraper/scrapers/base_scraper.py"
       - "macbook_scraper/scrapers/cellphones_scraper.py"
+      - "macbook_scraper/scrapers/fptshop_scraper.py"
+      - "macbook_scraper/india_prices.py"
       - "macbook_scraper/update_prices.py"
       - "macbook_scraper/utils/**"
 
@@ -27,14 +30,16 @@ concurrency:
 env:
   # The data files hold the Mac's local time without a zone.
   TZ: Asia/Kolkata
-  SOURCES: cellphones,cellphones-iphone
+  SOURCES: cellphones,cellphones-iphone,fptshop,fptshop-iphone
 
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: write
+    env:
+      FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,15 +51,24 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           python macbook_scraper/update_prices.py --sources "$SOURCES"
-          python macbook_scraper/update_prices.py --list-due 1 | tee due.txt
-          # Both sources must have produced fresh, accepted data.
-          ! grep -q cellphones due.txt
           python - <<'PY'
-          import json
+          import json, os
           shops = json.load(open("macbook_scraper/output/latest_products.json"))["summary"]["by_shop"]
-          for source in ("cellphones", "cellphones-iphone"):
-              assert shops[source]["status"] == "fresh", shops[source]
+          india = json.load(open("macbook_scraper/output/india_prices.json"))["sources"]
+          for name, info in india.items():
+              print("India", name, info["status"], len(info["offers"]), info.get("error", ""))
+          # Every source must have produced fresh, accepted data.
+          failed = {s: shops[s] for s in os.environ["SOURCES"].split(",") if shops[s]["status"] != "fresh"}
+          assert not failed, failed
           PY
+
+      - name: Keep the dry run's result for comparison
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run
+          path: macbook_scraper/output/latest_products.json
+          retention-days: 7
 
       - name: Scrape and publish
         if: github.event_name != 'pull_request'
@@ -67,11 +81,11 @@ jobs:
               due=$(python macbook_scraper/update_prices.py --list-due 44 --sources "$SOURCES")
             fi
             if [ "$due" = "none" ]; then
-              echo "CellphoneS was tried less than 44h ago, nothing to do"
+              echo "Every shop was tried less than 44h ago, nothing to do"
               exit 0
             fi
             python macbook_scraper/update_prices.py --sources "$due"
-            git add macbook_scraper/output/latest_products.json
+            git add macbook_scraper/output/latest_products.json macbook_scraper/output/india_prices.json
             git commit -q -m "chore: automated price update $(date '+%Y-%m-%d %H:%M') (cloud)"
             git push -q origin HEAD:main && exit 0
             # Main moved meanwhile. Redo it on top, so nothing is overwritten.
