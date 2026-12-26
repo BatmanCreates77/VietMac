@@ -33,11 +33,15 @@ def test_one_missed_update_is_not_an_alert_but_two_are():
 
 
 def test_missing_shop_is_reported():
-    assert outdated_sources(data(shopdunk={}), 96, NOW) == [('shopdunk', None, None)]
+    assert outdated_sources(data(fptshop={}), 96, NOW) == [('fptshop', None, None)]
+
+
+def test_paused_shop_raises_no_alert():
+    assert outdated_sources(data(shopdunk={'scraped_at': '2026-11-17T12:00:07'}), 96, NOW) == []
 
 
 def test_report_is_the_same_every_day_until_something_changes():
-    broken = data(shopdunk={'scraped_at': '2026-11-17T12:00:07', 'error': 'blocked by the shop (HTTP 403)'})
+    broken = data(fptshop={'scraped_at': '2026-11-17T12:00:07', 'error': 'blocked by the shop (HTTP 403)'})
     text = report(outdated_sources(broken, 96, NOW))
-    assert "ShopDunk Macs" in text and "2026-11-17" in text and "HTTP 403" in text
+    assert "FPT Shop Macs" in text and "2026-11-17" in text and "HTTP 403" in text
     assert text == report(outdated_sources(broken, 96, datetime(2026, 12, 21)))

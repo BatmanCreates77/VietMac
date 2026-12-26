@@ -13,6 +13,8 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+from update_prices import ACTIVE_SOURCES
+
 DATA_FILE = Path(__file__).parent / "output" / "latest_products.json"
 
 SOURCE_NAMES = {
@@ -31,7 +33,7 @@ def outdated_sources(data, max_age_hours, now=None):
     now = now or datetime.now()
     summary = data.get('summary', {}).get('by_shop', {})
     outdated = []
-    for source in SOURCE_NAMES:
+    for source in ACTIVE_SOURCES:
         info = summary.get(source, {})
         scraped_at = info.get('scraped_at')
         try:
