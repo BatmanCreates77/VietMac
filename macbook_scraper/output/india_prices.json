@@ -1,9 +1,9 @@
 {
- "timestamp": "2026-12-26T14:33:27.793097",
+ "timestamp": "2026-12-28T13:42:22.645945",
  "currency": "INR",
  "sources": {
   "Apple India": {
-   "checked_at": "2026-12-26T14:33:27.793097",
+   "checked_at": "2026-12-28T13:42:22.645945",
    "status": "fresh",
    "offers": [
     {
@@ -139,7 +139,7 @@
    ]
   },
   "Apple India (Mac)": {
-   "checked_at": "2026-12-26T14:33:27.793097",
+   "checked_at": "2026-12-28T13:42:22.645945",
    "status": "fresh",
    "offers": [
     {
